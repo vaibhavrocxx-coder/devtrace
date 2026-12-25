@@ -1,0 +1,257 @@
+/* ==========================================================================
+   DevTrace UI — Design Tokens (Light + Dark)
+   Generated from tokens.json — single source of truth
+   ========================================================================== */
+
+:root {
+  /* Primitive Layer — Palette */
+  --dt-primitive-white: #ffffff;
+  --dt-primitive-ivory: #f4f6fb;
+  --dt-primitive-ice-50: #eef8ff;
+  --dt-primitive-ice-100: #e9f3fc;
+  --dt-primitive-periwinkle-100: #d8e3f6;
+  --dt-primitive-lavender-100: #e5dff4;
+  --dt-primitive-peach-100: #f0dad1;
+  --dt-primitive-apricot-100: #f4d7b4;
+  --dt-primitive-blush-100: #f2dceb;
+  --dt-primitive-blue-100: #e1e9f8;
+  --dt-primitive-slate-50: #f8fafc;
+  --dt-primitive-slate-200: #e2e8f0;
+  --dt-primitive-slate-300: #c8d0df;
+  --dt-primitive-slate-400: #8f9bb0;
+  --dt-primitive-slate-500: #556073;
+  --dt-primitive-slate-600: #465063;
+  --dt-primitive-slate-700: #2b3446;
+  --dt-primitive-slate-800: #1b2130;
+  --dt-primitive-slate-850: #141824;
+  --dt-primitive-slate-900: #0f1219;
+  --dt-primitive-slate-950: #0a0c12;
+  --dt-primitive-blue-400: #60a5fa;
+  --dt-primitive-blue-600: #1d4ed8;
+  --dt-primitive-green-400: #4ade80;
+  --dt-primitive-green-600: #15803d;
+  --dt-primitive-amber-300: #fcd34d;
+  --dt-primitive-amber-700: #92400e;
+  --dt-primitive-red-400: #f87171;
+  --dt-primitive-red-600: #b91c1c;
+
+  /* Typography Scale */
+  --dt-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --dt-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --dt-text-xs: 11px;
+  --dt-text-sm: 12px;
+  --dt-text-base: 13px;
+  --dt-text-md: 14px;
+  --dt-text-lg: 16px;
+  --dt-text-xl: 20px;
+  --dt-text-2xl: 24px;
+  --dt-text-3xl: 28px;
+  --dt-weight-regular: 400;
+  --dt-weight-medium: 500;
+  --dt-weight-semibold: 600;
+  --dt-weight-strong: 650;
+  --dt-weight-bold: 700;
+  --dt-leading-tight: 1.2;
+  --dt-leading-snug: 1.35;
+  --dt-leading-normal: 1.48;
+  --dt-leading-relaxed: 1.6;
+  --dt-tracking-tight: -0.024em;
+  --dt-tracking-normal: 0em;
+  --dt-tracking-wide: 0.04em;
+
+  /* Spacing Scale (4px base) */
+  --dt-space-0: 0px;
+  --dt-space-1: 4px;
+  --dt-space-2: 8px;
+  --dt-space-3: 12px;
+  --dt-space-4: 16px;
+  --dt-space-5: 20px;
+  --dt-space-6: 24px;
+  --dt-space-8: 32px;
+  --dt-space-10: 40px;
+  --dt-space-12: 48px;
+
+  /* Radius Scale */
+  --dt-radius-none: 0px;
+  --dt-radius-xs: 6px;
+  --dt-radius-sm: 8px;
+  --dt-radius-md: 10px;
+  --dt-radius-lg: 14px;
+  --dt-radius-xl: 18px;
+  --dt-radius-2xl: 22px;
+  --dt-radius-full: 9999px;
+
+  /* Border Width */
+  --dt-border-0: 0px;
+  --dt-border-1: 1px;
+  --dt-border-2: 2px;
+
+  /* Motion */
+  --dt-duration-fast: 150ms;
+  --dt-duration-base: 220ms;
+  --dt-duration-slow: 280ms;
+  --dt-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --dt-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --dt-ease-exit: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z-Index */
+  --dt-z-sticky: 50;
+  --dt-z-dropdown: 1200;
+  --dt-z-modal: 1600;
+  --dt-z-toast: 1800;
+  --dt-z-tooltip: 2200;
+
+  /* Icon Size & Opacity */
+  --dt-icon-xs: 12px;
+  --dt-icon-sm: 14px;
+  --dt-icon-md: 16px;
+  --dt-icon-lg: 20px;
+  --dt-opacity-disabled: 0.45;
+  --dt-opacity-overlay: 0.56;
+
+  /* Semantic Layer — Light Theme (default) */
+  --dt-color-bg: var(--dt-primitive-ice-50);
+  --dt-color-surface: rgba(255, 255, 255, 0.68);
+  --dt-color-surface-raised: rgba(255, 255, 255, 0.90);
+  --dt-color-surface-subtle: rgba(15, 23, 42, 0.04);
+  --dt-color-surface-solid: var(--dt-primitive-white);
+  --dt-color-surface-hover: rgba(15, 23, 42, 0.06);
+  --dt-color-chip: rgba(255, 255, 255, 0.82);
+  --dt-color-border: rgba(15, 23, 42, 0.12);
+  --dt-color-border-strong: rgba(15, 23, 42, 0.24);
+  --dt-color-text: var(--dt-primitive-slate-900);
+  --dt-color-text-secondary: var(--dt-primitive-slate-600);
+  --dt-color-text-muted: var(--dt-primitive-slate-500);
+  --dt-color-text-inverse: var(--dt-primitive-white);
+  --dt-color-brand: var(--dt-primitive-slate-900);
+  --dt-color-brand-hover: var(--dt-primitive-slate-700);
+  --dt-color-brand-foreground: var(--dt-primitive-white);
+  --dt-color-success: var(--dt-primitive-green-600);
+  --dt-color-success-bg: rgba(21, 128, 61, 0.11);
+  --dt-color-success-border: rgba(21, 128, 61, 0.24);
+  --dt-color-warning: var(--dt-primitive-amber-700);
+  --dt-color-warning-bg: rgba(180, 83, 9, 0.10);
+  --dt-color-warning-border: rgba(180, 83, 9, 0.24);
+  --dt-color-danger: var(--dt-primitive-red-600);
+  --dt-color-danger-bg: rgba(185, 28, 28, 0.10);
+  --dt-color-danger-border: rgba(185, 28, 28, 0.26);
+  --dt-color-info: var(--dt-primitive-blue-600);
+  --dt-color-info-bg: rgba(29, 78, 216, 0.10);
+  --dt-color-info-border: rgba(29, 78, 216, 0.24);
+  --dt-color-focus-ring: var(--dt-primitive-blue-600);
+  --dt-color-overlay: rgba(15, 23, 42, 0.20);
+  --dt-color-disabled-bg: rgba(15, 23, 42, 0.06);
+  --dt-color-disabled-text: var(--dt-primitive-slate-500);
+  --dt-color-toast-bg: rgba(255, 255, 255, 0.90);
+  --dt-color-toast-text: var(--dt-primitive-slate-900);
+  --dt-color-primary-btn-bg: linear-gradient(180deg, #273041 0%, #161b26 52%, #0e1118 100%);
+  --dt-color-primary-btn-hover: linear-gradient(180deg, #323e54 0%, #1d2433 52%, #131822 100%);
+
+  /* Elevation — Light */
+  --dt-shadow-0: none;
+  --dt-shadow-1: 0 3px 10px -3px rgba(64, 86, 140, 0.14);
+  --dt-shadow-2: 0 10px 28px -10px rgba(64, 86, 140, 0.12), 0 24px 48px -20px rgba(80, 100, 160, 0.14);
+  --dt-shadow-3: 0 28px 64px -16px rgba(36, 48, 82, 0.22), 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+  --dt-glass-blur: blur(24px) saturate(165%);
+
+  /* Ambient Canvas Gradient — Light */
+  --dt-canvas-gradient:
+    radial-gradient(ellipse 42% 36% at 40% 34%, rgba(249, 214, 174, 0.48) 0%, rgba(245, 216, 204, 0) 76%),
+    radial-gradient(ellipse 44% 42% at 64% 58%, rgba(246, 190, 228, 0.42) 0%, rgba(242, 216, 236, 0) 76%),
+    radial-gradient(ellipse 46% 46% at 18% 42%, rgba(174, 206, 246, 0.42) 0%, rgba(210, 226, 248, 0) 78%),
+    radial-gradient(ellipse 44% 42% at 84% 34%, rgba(218, 206, 246, 0.44) 0%, rgba(234, 222, 248, 0) 78%);
+}
+
+[data-theme="dark"] {
+  --dt-color-bg: var(--dt-primitive-slate-950);
+  --dt-color-surface: rgba(255, 255, 255, 0.055);
+  --dt-color-surface-raised: rgba(24, 29, 44, 0.92);
+  --dt-color-surface-subtle: rgba(255, 255, 255, 0.045);
+  --dt-color-surface-solid: var(--dt-primitive-slate-850);
+  --dt-color-surface-hover: rgba(255, 255, 255, 0.085);
+  --dt-color-chip: rgba(255, 255, 255, 0.095);
+  --dt-color-border: rgba(255, 255, 255, 0.10);
+  --dt-color-border-strong: rgba(255, 255, 255, 0.22);
+  --dt-color-text: var(--dt-primitive-ivory);
+  --dt-color-text-secondary: var(--dt-primitive-slate-300);
+  --dt-color-text-muted: var(--dt-primitive-slate-400);
+  --dt-color-text-inverse: var(--dt-primitive-slate-900);
+  --dt-color-brand: var(--dt-primitive-ivory);
+  --dt-color-brand-hover: var(--dt-primitive-slate-200);
+  --dt-color-brand-foreground: var(--dt-primitive-slate-950);
+  --dt-color-success: var(--dt-primitive-green-400);
+  --dt-color-success-bg: rgba(74, 222, 128, 0.14);
+  --dt-color-success-border: rgba(74, 222, 128, 0.26);
+  --dt-color-warning: var(--dt-primitive-amber-300);
+  --dt-color-warning-bg: rgba(251, 191, 36, 0.14);
+  --dt-color-warning-border: rgba(251, 191, 36, 0.28);
+  --dt-color-danger: var(--dt-primitive-red-400);
+  --dt-color-danger-bg: rgba(248, 113, 113, 0.15);
+  --dt-color-danger-border: rgba(248, 113, 113, 0.30);
+  --dt-color-info: var(--dt-primitive-blue-400);
+  --dt-color-info-bg: rgba(96, 165, 250, 0.15);
+  --dt-color-info-border: rgba(96, 165, 250, 0.28);
+  --dt-color-focus-ring: var(--dt-primitive-blue-400);
+  --dt-color-overlay: rgba(5, 7, 12, 0.58);
+  --dt-color-disabled-bg: rgba(255, 255, 255, 0.05);
+  --dt-color-disabled-text: var(--dt-primitive-slate-400);
+  --dt-color-toast-bg: rgba(46, 54, 78, 0.92);
+  --dt-color-toast-text: var(--dt-primitive-slate-50);
+  --dt-color-primary-btn-bg: linear-gradient(180deg, #ffffff 0%, #edf1f8 56%, #dde4f0 100%);
+  --dt-color-primary-btn-hover: linear-gradient(180deg, #ffffff 0%, #f4f7fc 56%, #e7ecf5 100%);
+
+  --dt-shadow-0: none;
+  --dt-shadow-1: 0 4px 12px -4px rgba(0, 0, 0, 0.45);
+  --dt-shadow-2: 0 14px 34px -14px rgba(0, 0, 0, 0.56);
+  --dt-shadow-3: 0 32px 72px -18px rgba(0, 0, 0, 0.74), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --dt-glass-blur: blur(24px) saturate(145%);
+
+  --dt-canvas-gradient:
+    radial-gradient(ellipse 44% 38% at 38% 32%, rgba(224, 154, 118, 0.14) 0%, rgba(0, 0, 0, 0) 76%),
+    radial-gradient(ellipse 46% 42% at 64% 58%, rgba(202, 118, 184, 0.12) 0%, rgba(0, 0, 0, 0) 76%),
+    radial-gradient(ellipse 48% 46% at 16% 44%, rgba(98, 138, 224, 0.18) 0%, rgba(0, 0, 0, 0) 78%),
+    radial-gradient(ellipse 46% 44% at 84% 32%, rgba(152, 122, 224, 0.15) 0%, rgba(0, 0, 0, 0) 78%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --dt-color-bg: var(--dt-primitive-slate-950);
+    --dt-color-surface: rgba(255, 255, 255, 0.055);
+    --dt-color-surface-raised: rgba(24, 29, 44, 0.92);
+    --dt-color-surface-subtle: rgba(255, 255, 255, 0.045);
+    --dt-color-surface-solid: var(--dt-primitive-slate-850);
+    --dt-color-surface-hover: rgba(255, 255, 255, 0.085);
+    --dt-color-chip: rgba(255, 255, 255, 0.095);
+    --dt-color-border: rgba(255, 255, 255, 0.10);
+    --dt-color-border-strong: rgba(255, 255, 255, 0.22);
+    --dt-color-text: var(--dt-primitive-ivory);
+    --dt-color-text-secondary: var(--dt-primitive-slate-300);
+    --dt-color-text-muted: var(--dt-primitive-slate-400);
+    --dt-color-brand: var(--dt-primitive-ivory);
+    --dt-color-brand-foreground: var(--dt-primitive-slate-950);
+    --dt-color-focus-ring: var(--dt-primitive-blue-400);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--dt-font-sans);
+  font-size: var(--dt-text-base);
+  line-height: var(--dt-leading-normal);
+  color: var(--dt-color-text);
+  background-color: var(--dt-color-bg);
+  background-image: var(--dt-canvas-gradient);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  min-height: 100vh;
+}

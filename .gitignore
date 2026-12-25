@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+*.tsbuildinfo
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# Local-first runtime data (user workspaces, issues, comments, caches)
+backend/data/*.json
+backend/data/.*.json
+backend/data/*.tmp
+!backend/data/.gitkeep
+
+# Legacy database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+.pytest_cache/
+.coverage

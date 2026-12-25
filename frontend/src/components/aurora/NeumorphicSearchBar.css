@@ -1,0 +1,211 @@
+/* ==========================================================================
+   Neumorphic (Soft UI) Pastel-Glass Search Bar
+   Strictly scoped under .nsb-stage with .nsb- prefix only.
+   ========================================================================== */
+
+.nsb-stage {
+  width: 100%;
+  min-height: 220px;
+  padding: 56px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f4f6fc;
+  background-image:
+    radial-gradient(ellipse 60% 70% at 18% 22%, rgba(214, 232, 255, 0.92) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 65% at 84% 26%, rgba(247, 218, 234, 0.80) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 60% at 50% 88%, rgba(226, 222, 250, 0.82) 0%, transparent 64%),
+    radial-gradient(ellipse 45% 50% at 52% 45%, rgba(255, 255, 255, 0.88) 0%, transparent 70%);
+  font-family: "Inter", "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nsb-stage,
+.nsb-stage * {
+  box-sizing: border-box;
+}
+
+/* Main Outer Floating Neumorphic Glass Pill Container */
+.nsb-shell {
+  width: 100%;
+  max-width: 780px;
+  padding: 12px;
+  border-radius: 42px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(241, 240, 252, 0.44) 55%,
+    rgba(232, 240, 254, 0.54) 100%
+  );
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  box-shadow:
+    -12px -12px 28px rgba(255, 255, 255, 0.82),
+    14px 18px 34px rgba(140, 152, 186, 0.22),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1.5px 2px rgba(176, 186, 218, 0.22);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nsb-shell:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    -14px -14px 32px rgba(255, 255, 255, 0.88),
+    16px 20px 38px rgba(140, 152, 186, 0.26),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -1.5px 2px rgba(176, 186, 218, 0.24);
+}
+
+/* Inner Elevated White-to-Lavender Search Input Surface */
+.nsb-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  min-height: 82px;
+  padding: 0 32px;
+  border-radius: 30px;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f9f8ff 58%,
+    #f2f1fc 100%
+  );
+  box-shadow:
+    0 10px 22px -6px rgba(132, 144, 178, 0.20),
+    0 2px 6px rgba(132, 144, 178, 0.08),
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 2px rgba(186, 192, 224, 0.26);
+  cursor: text;
+  transition:
+    box-shadow 200ms ease,
+    background 200ms ease;
+}
+
+.nsb-inner:focus-within {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #fbfaff 65%,
+    #f4f4fd 100%
+  );
+  box-shadow:
+    0 12px 26px -6px rgba(124, 138, 178, 0.26),
+    0 0 0 3px rgba(182, 190, 232, 0.42),
+    inset 0 2px 1px rgba(255, 255, 255, 1);
+}
+
+/* Minimal Outline Magnifying Glass Icon (34px desktop) */
+.nsb-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  color: #4c5565;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.nsb-inner:focus-within .nsb-icon {
+  color: #2c3444;
+  transform: scale(1.03);
+}
+
+/* Native Search Input */
+.nsb-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 18px 0;
+  font-family: inherit;
+  font-size: 30px;
+  font-weight: 350;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #262e3d;
+}
+
+.nsb-input::placeholder {
+  color: #8f98a8;
+  font-weight: 350;
+}
+
+/* Remove default WebKit search cancel/decoration styling */
+.nsb-input::-webkit-search-decoration,
+.nsb-input::-webkit-search-cancel-button,
+.nsb-input::-webkit-search-results-button,
+.nsb-input::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .nsb-stage {
+    padding: 44px 20px;
+  }
+
+  .nsb-shell {
+    max-width: 620px;
+    padding: 10px;
+    border-radius: 38px;
+  }
+
+  .nsb-inner {
+    min-height: 70px;
+    padding: 0 26px;
+    gap: 16px;
+    border-radius: 28px;
+  }
+
+  .nsb-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nsb-input {
+    font-size: 25px;
+    padding: 15px 0;
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .nsb-stage {
+    padding: 32px 14px;
+    min-height: 160px;
+  }
+
+  .nsb-shell {
+    padding: 8px;
+    border-radius: 34px;
+  }
+
+  .nsb-inner {
+    min-height: 58px;
+    padding: 0 20px;
+    gap: 12px;
+    border-radius: 26px;
+  }
+
+  .nsb-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .nsb-input {
+    font-size: 20px;
+    padding: 12px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsb-shell,
+  .nsb-inner,
+  .nsb-icon {
+    transition: none;
+  }
+}

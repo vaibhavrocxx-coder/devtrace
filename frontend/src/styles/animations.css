@@ -1,0 +1,258 @@
+/* ==========================================================================
+   DevTrace — Unified Motion & Animation System
+   ========================================================================== */
+
+/* High-Performance Page Transitions (SPA-optimized, smooth & zero-jank) */
+@keyframes dt-page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dt-skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.dt-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--dt-bg-subtle) 25%,
+    var(--dt-bg-hover) 37%,
+    var(--dt-bg-subtle) 63%
+  );
+  background-size: 400% 100%;
+  animation: dt-skeleton-shimmer 1.4s ease infinite;
+  border-radius: var(--radius-sm, 6px);
+}
+
+@keyframes dt-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dtPageEnter {
+  from {
+    opacity: 0.85;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dtModalBackdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dtModalBackdropExit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dtModalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes dt-modal-exit {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+}
+
+@keyframes theme-icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes dt-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dt-toast-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.95);
+  }
+}
+
+@keyframes dt-pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+
+.dt-theme-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: theme-icon-in var(--dur-normal, 220ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
+}
+
+.dt-toast-item {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px 7px 8px;
+  border-radius: 9999px;
+  border: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  max-width: calc(100vw - 32px);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  animation: dt-toast-in 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+:root[data-theme="light"] .dt-toast-item {
+  background: rgba(255, 255, 255, 0.88);
+  color: #0f1219;
+  box-shadow:
+    0 12px 28px -8px rgba(36, 48, 82, 0.18),
+    0 4px 10px -2px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="dark"] .dt-toast-item {
+  background: linear-gradient(
+    180deg,
+    rgba(56, 65, 92, 0.88) 0%,
+    rgba(38, 45, 66, 0.92) 100%
+  );
+  color: #f8fafc;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.11),
+    0 18px 40px -8px rgba(0, 0, 0, 0.72),
+    0 6px 14px -2px rgba(0, 0, 0, 0.42);
+}
+
+.dt-toast-item.is-closing {
+  animation: dt-toast-out 240ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.dt-toast-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.55;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 140ms ease, background-color 140ms ease;
+}
+
+.dt-toast-close:hover {
+  opacity: 1;
+  background: var(--dt-bg-hover);
+}
+
+.dt-modal-backdrop.is-closing {
+  animation: dtModalBackdropExit 120ms ease-in forwards;
+}
+
+.dt-modal-container.is-closing {
+  animation: dt-modal-exit 120ms var(--ease-in-out, cubic-bezier(0.4, 0, 0.2, 1)) forwards;
+}
+
+.dt-pulse-indicator {
+  animation: dt-pulse-dot 2s ease-in-out infinite;
+}
+
+/* Custom Type "Other" Slide-Down Field */
+.dt-other-type-field {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height var(--dur-normal, 220ms) var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0, 0, 0.2, 1)),
+    margin-top var(--dur-fast, 150ms) var(--ease-out, cubic-bezier(0, 0, 0.2, 1));
+}
+
+.dt-other-type-field.visible {
+  max-height: 92px;
+  opacity: 1;
+  margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  .dt-page-content > *,
+  .dt-page-transition-stage,
+  .dt-auth-card,
+  .dt-modal-backdrop,
+  .dt-modal-container,
+  .dt-theme-toggle-icon,
+  .dt-toast-item,
+  .dt-pulse-indicator {
+    animation: none !important;
+    transition: none !important;
+  }
+}

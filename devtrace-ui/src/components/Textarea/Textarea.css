@@ -1,0 +1,10 @@
+.dt-ui-textarea-wrap {
+  align-items: flex-start;
+  min-height: calc(var(--dt-space-12) * 2);
+}
+
+.dt-ui-textarea {
+  resize: vertical;
+  line-height: var(--dt-leading-relaxed);
+  min-height: calc(var(--dt-space-12) * 2);
+}

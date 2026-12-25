@@ -1,0 +1,104 @@
+.dt-ui-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dt-space-2);
+  padding: var(--dt-space-2) var(--dt-space-3) var(--dt-space-2) var(--dt-space-2);
+  border-radius: var(--dt-radius-full);
+  background: var(--dt-color-toast-bg);
+  color: var(--dt-color-toast-text);
+  backdrop-filter: var(--dt-glass-blur);
+  -webkit-backdrop-filter: var(--dt-glass-blur);
+  box-shadow: var(--dt-shadow-3);
+  font-size: var(--dt-text-sm);
+  font-weight: var(--dt-weight-medium);
+  max-width: calc(100vw - var(--dt-space-8));
+  animation: dt-ui-toast-in var(--dt-duration-slow) var(--dt-ease-standard) forwards;
+}
+
+.dt-ui-toast--closing {
+  animation: dt-ui-toast-out var(--dt-duration-base) var(--dt-ease-exit) forwards;
+}
+
+.dt-ui-toast__icon {
+  width: var(--dt-space-6);
+  height: var(--dt-space-6);
+  border-radius: var(--dt-radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--dt-color-surface-subtle);
+  color: var(--dt-color-toast-text);
+}
+
+.dt-ui-toast__icon--success {
+  background: var(--dt-color-success-bg);
+  color: var(--dt-color-success);
+}
+
+.dt-ui-toast__icon--error {
+  background: var(--dt-color-danger-bg);
+  color: var(--dt-color-danger);
+}
+
+.dt-ui-toast__close {
+  width: var(--dt-space-6);
+  height: var(--dt-space-6);
+  border-radius: var(--dt-radius-full);
+  border: var(--dt-border-0);
+  background: transparent;
+  color: inherit;
+  opacity: var(--dt-opacity-overlay);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.dt-ui-toast__close:hover {
+  opacity: 1;
+  background: var(--dt-color-surface-hover);
+}
+
+.dt-ui-toast__close:focus-visible {
+  outline: var(--dt-border-2) solid var(--dt-color-focus-ring);
+}
+
+.dt-ui-toast-region {
+  position: fixed;
+  bottom: var(--dt-space-6);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--dt-space-2);
+  z-index: var(--dt-z-toast);
+  pointer-events: none;
+}
+
+.dt-ui-toast-region > * {
+  pointer-events: auto;
+}
+
+@keyframes dt-ui-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--dt-space-6), 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dt-ui-toast-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, var(--dt-space-5), 0) scale(0.95);
+  }
+}

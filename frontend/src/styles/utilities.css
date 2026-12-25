@@ -1,0 +1,152 @@
+/* ==========================================================================
+   DevTrace — Spacing, Page Header, & Typography Utility Classes
+   ========================================================================== */
+
+.dt-page-header-container {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Sleek Integrated Back Navigation Link */
+.dt-back-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dt-secondary);
+  background: transparent;
+  border: none;
+  padding: 3px 6px;
+  margin-left: -6px;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1;
+  width: fit-content;
+  text-decoration: none;
+  transition:
+    color var(--dur-fast, 150ms) ease,
+    background-color var(--dur-fast, 150ms) ease,
+    transform var(--dur-fast, 150ms) var(--ease-spring);
+}
+
+.dt-back-nav-link:hover {
+  color: var(--dt-white);
+  background: var(--dt-bg-subtle);
+}
+
+.dt-back-nav-link:active {
+  transform: translateX(-2px);
+}
+
+.dt-back-nav-link svg {
+  transition: transform var(--dur-fast, 150ms) ease;
+}
+
+.dt-back-nav-link:hover svg {
+  transform: translateX(-2px);
+}
+
+.dt-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4, 16px);
+  flex-wrap: wrap;
+  padding-bottom: 2px;
+}
+
+.dt-page-header-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dt-page-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.dt-page-subtitle {
+  margin: 2px 0 0 0;
+  color: var(--dt-secondary);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.dt-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--dt-border-subtle);
+  background: var(--soodoh-elevated-5);
+  color: var(--dt-secondary);
+  font-family: var(--dt-font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  user-select: none;
+}
+
+.dt-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--soodoh-elevated-5);
+  border: 1px solid var(--dt-border-subtle);
+  border-radius: 999px;
+  padding: 4px 11px;
+  color: var(--dt-secondary);
+  font-family: var(--dt-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast, 150ms) ease,
+    background-color var(--dur-fast, 150ms) ease,
+    border-color var(--dur-fast, 150ms) ease;
+}
+
+.dt-text-link:hover {
+  color: var(--dt-white);
+  background: var(--dt-bg-hover);
+  border-color: var(--dt-border-default);
+}
+
+/* Settings 2-column responsive grid */
+.dt-settings-top-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5, 20px);
+}
+
+@media (max-width: 900px) {
+  .dt-settings-top-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Issues Responsive Filter Bar */
+.dt-issues-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dt-issues-filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 1;
+}

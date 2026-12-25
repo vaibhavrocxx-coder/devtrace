@@ -1,0 +1,37 @@
+.dt-ui-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--dt-color-surface-subtle) 25%,
+    var(--dt-color-surface-hover) 50%,
+    var(--dt-color-surface-subtle) 75%
+  );
+  background-size: 400% 100%;
+  border-radius: var(--dt-radius-xs);
+  animation: dt-ui-shimmer calc(var(--dt-duration-slow) * 5) ease infinite;
+}
+
+.dt-ui-skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dt-space-3);
+  width: 100%;
+}
+
+.dt-ui-skeleton-bar {
+  height: var(--dt-space-4);
+  width: 100%;
+}
+
+.dt-ui-skeleton-bar--short {
+  width: 55%;
+}
+
+.dt-ui-skeleton-bar--title {
+  height: var(--dt-space-6);
+  width: 40%;
+}
+
+@keyframes dt-ui-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

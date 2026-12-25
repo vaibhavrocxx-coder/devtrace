@@ -1,0 +1,1010 @@
+{
+  "name": "devtrace-ui",
+  "version": "1.0.0",
+  "stack": {
+    "framework": "React 19",
+    "language": "TypeScript 5.7",
+    "bundler": "Vite 6",
+    "styling": "CSS Custom Properties (no Tailwind)",
+    "icons": "lucide-react"
+  },
+  "themeStrategy": {
+    "attribute": "data-theme",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "storageKey": "dt-theme",
+    "systemFallback": "prefers-color-scheme: dark"
+  },
+  "tokens": {
+    "file": "tokens/tokens.json",
+    "css": "tokens/tokens.css",
+    "categories": [
+      "primitive.color",
+      "primitive.space",
+      "primitive.radius",
+      "primitive.font",
+      "semantic.color",
+      "semantic.shadow"
+    ]
+  },
+  "components": [
+    {
+      "name": "Badge",
+      "category": "Primitives",
+      "description": "Compact capsule label for metadata, priorities, issue types, and semantic counts.",
+      "files": [
+        "Badge.tsx",
+        "Badge.css",
+        "index.ts",
+        "meta.ts"
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "",
+          "description": "Semantic or neutral tone."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "description": "Optional leading icon."
+        }
+      ],
+      "variants": [
+        "default",
+        "solid",
+        "outline",
+        "muted",
+        "red",
+        "blue",
+        "amber",
+        "green",
+        "slate"
+      ],
+      "sizes": [
+        "sm"
+      ],
+      "states": [
+        "default"
+      ],
+      "tokensUsed": [
+        "--dt-color-surface-subtle",
+        "--dt-color-border",
+        "--dt-color-danger-bg",
+        "--dt-color-info-bg",
+        "--dt-color-warning-bg",
+        "--dt-color-success-bg",
+        "--dt-radius-full"
+      ],
+      "a11y": [
+        "Always pair semantic color with explicit text or icon; never communicate meaning by color alone."
+      ]
+    },
+    {
+      "name": "Button",
+      "category": "Primitives",
+      "description": "Capsule action button with primary obsidian/pearl gradient, frosted secondary surfaces, danger tint, and built-in loading spinner.",
+      "files": [
+        "Button.tsx",
+        "Button.css",
+        "index.ts",
+        "meta.ts"
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "",
+          "description": "Visual surface style."
+        },
+        {
+          "name": "size",
+          "type": "",
+          "description": "Height and horizontal padding scale."
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Expands button to fill parent width."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Shows centered CSS spinner and disables clicks."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "description": "Leading icon slot."
+        },
+        {
+          "name": "trailingIcon",
+          "type": "ReactNode",
+          "description": "Trailing icon slot."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Disables interaction and reduces opacity."
+        }
+      ],
+      "variants": [
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "danger"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active",
+        "disabled",
+        "loading"
+      ],
+      "tokensUsed": [
+        "--dt-color-primary-btn-bg",
+        "--dt-color-primary-btn-hover",
+        "--dt-color-brand-foreground",
+        "--dt-color-chip",
+        "--dt-color-surface-raised",
+        "--dt-color-danger",
+        "--dt-color-danger-bg",
+        "--dt-color-focus-ring",
+        "--dt-radius-full",
+        "--dt-shadow-1"
+      ],
+      "a11y": [
+        "Defaults to type=\"button\" so it does not accidentally submit forms.",
+        "Sets aria-busy while loading and aria-disabled when disabled.",
+        "Visible :focus-visible outline uses --dt-color-focus-ring."
+      ]
+    },
+    {
+      "name": "Card",
+      "category": "Layout",
+      "description": "Borderless frosted-glass container with optional circular icon chip, header actions, collapsible toggle, and danger accent.",
+      "files": [
+        "Card.tsx",
+        "Card.css",
+        "index.ts",
+        "meta.ts"
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "",
+          "description": "Glass surface elevation."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "description": "Card heading."
+        },
+        {
+          "name": "subtitle",
+          "type": "ReactNode",
+          "description": "Secondary heading caption."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "description": "Icon rendered in a circular frosted chip."
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "description": "Trailing header actions."
+        },
+        {
+          "name": "clickable",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Enables hover lift and keyboard button semantics."
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Shows a circular collapse toggle button."
+        },
+        {
+          "name": "headerDivider",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Adds a soft divider under the header."
+        }
+      ],
+      "variants": [
+        "default",
+        "elevated",
+        "ghost",
+        "danger"
+      ],
+      "sizes": [
+        "md"
+      ],
+      "states": [
+        "default",
+        "clickable",
+        "collapsed",
+        "focus-visible"
+      ],
+      "tokensUsed": [
+        "--dt-color-surface",
+        "--dt-color-surface-raised",
+        "--dt-color-chip",
+        "--dt-color-border",
+        "--dt-color-danger",
+        "--dt-radius-xl",
+        "--dt-shadow-2"
+      ],
+      "a11y": [
+        "Interactive cards expose role=\"button\", tabIndex=0, and Enter/Space activation.",
+        "Collapse toggle exposes aria-expanded and aria-label."
+      ]
+    },
+    {
+      "name": "EmptyState",
+      "category": "Composites",
+      "description": "Centered placeholder with circular frosted icon chip, message, and optional call-to-action for empty lists or filtered views.",
+      "files": [
+        "EmptyState.tsx",
+        "EmptyState.css",
+        "index.ts",
+        "meta.ts"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Short headline."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Helpful next-step copy."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "description": "Optional icon inside circular chip."
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "description": "Optional button or link slot."
+        }
+      ],
+      "variants": [
+        "default"
+      ],
+      "sizes": [
+        "md"
+      ],
+      "states": [
+        "empty"
+      ],
+      "tokensUsed": [
+        "--dt-color-chip",
+        "--dt-color-text",
+        "--dt-color-text-muted",
+        "--dt-radius-full",
+        "--dt-shadow-1"
+      ],
+      "a11y": [
+        "Icon chip is marked aria-hidden=\"true\"."
+      ]
+    },
+    {
+      "name": "ErrorState",
+      "category": "Composites",
+      "description": "Inline alert state for failed requests or empty error views with an optional retry action.",
+      "files": [
+        "ErrorState.tsx",
+        "index.ts",
+        "meta.ts"
+      ],
+      "props": [
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "description": "Error description shown to the user."
+        },
+        {
+          "name": "onRetry",
+          "type": "() => void",
+          "description": "Optional retry callback rendered as an outline Button."
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "description": "Label for the retry button."
+        }
+      ],
+      "variants": [
+        "default"
+      ],
+      "sizes": [
+        "md"
+      ],
+      "states": [
+        "error"
+      ],
+      "tokensUsed": [
+        "--dt-color-danger",
+        "--dt-color-danger-bg",
+        "--dt-radius-full"
+      ],
+      "a11y": [
+        "Uses role=\"alert\" so assistive technology announces errors immediately."
+      ]
+    },
+    {
+      "name": "IconGitHub",
+      "category": "App-specific",
+      "description": "Minimal outline GitHub brand mark used for repository connections and metadata.",
+      "files": [
+        "IconGitHub.tsx",
+        "index.ts",
+        "meta.ts"
+      ],
+      "props": [
+        {
+          "name": "size",
+          "type": "number",
+          "defaultValue": "16",
+          "description": "Width and height in pixels."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Optional CSS class."
+        }
+      ],
+      "variants": [
+        "outline"
+      ],
+      "sizes": [
+        "custom numeric size"
+      ],
+      "states": [
+        "default"
+      ],
+      "tokensUsed": [
+        "currentColor"
+      ],
+      "a11y": [
+        "Marked aria-hidden=\"true\"; label parent control when used alone."
+      ]
+    },
+    {
+      "name": "Input",
+      "category": "Primitives",
+      "description": "Frosted-glass text input with label, required mark, leading/trailing slots, password visibility toggle, helper text, and error alert.",
+      "files": [
+        "Input.tsx",
+        "Input.css",
+        "index.ts",
+        "meta.ts"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible field label linked via htmlFor."
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "description": "Secondary hint shown when no error is present."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Error message rendered with role=\"alert\"."
+        },
+        {
+          "name": "leadingIcon",
+          "type": "ReactNode",
+          "description": "Icon placed inside left edge."
+        },
+        {
+          "name": "trailingElement",
+          "type": "ReactNode",
+          "description": "Custom trailing element slot."
+        },
+        {
+          "name": "rightLabelElement",
+          "type": "ReactNode",
+          "description": "Optional control aligned opposite the label."
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Shows muted surface and lock icon."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Disables editing."
+        }
+      ],
+      "variants": [
+        "text",
+        "password",
+        "email",
+        "search"
+      ],
+      "sizes": [
+        "md"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "readOnly",
+        "error"
+      ],
+      "tokensUsed": [
+        "--dt-color-surface",
+        "--dt-color-surface-raised",
+        "--dt-color-border",
+        "--dt-color-focus-ring",
+        "--dt-color-danger",
+        "--dt-color-danger-bg",
+        "--dt-radius-md"
+      ],
+      "a11y": [
+        "Associates label with input via generated unique id.",
+        "Sets aria-invalid and aria-errormessage when error is provided.",
+        "Password visibility button includes dynamic aria-label."
+      ]
+    },
+    {
+      "name": "Modal",
+      "category": "Composites",
+      "description": "Unified borderless frosted-glass dialog rendered in a portal with circular header icon chip, Escape dismissal, and clean divider-free layout.",
+      "files": [
+        "Modal.tsx",
+        "Modal.css",
+        "index.ts",
+        "meta.ts"
+      ],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "description": "Controls dialog visibility."
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": true,
+          "description": "Called on Escape, backdrop click, or close button."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Accessible dialog title."
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "description": "Optional metadata subtitle."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "description": "Rendered inside a circular frosted chip."
+        },
+        {
+          "name": "maxWidth",
+          "type": "string",
+          "description": "Max dialog width."
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "description": "Footer action bar."
+        }
+      ],
+      "variants": [
+        "default"
+      ],
+      "sizes": [
+        "custom maxWidth"
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "tokensUsed": [
+        "--dt-color-overlay",
+        "--dt-color-surface-raised",
+        "--dt-color-chip",
+        "--dt-color-focus-ring",
+        "--dt-radius-2xl",
+        "--dt-shadow-3",
+        "--dt-z-modal"
+      ],
+      "a11y": [
+        "Uses role=\"dialog\", aria-modal=\"true\", and aria-labelledby tied to the title.",
+        "Closes on Escape and focuses container to avoid unwanted visual ring on the close button."
+      ]
+    },
+    {
+      "name": "Select",
+      "category": "Primitives",
+      "description": "Accessible portaled dropdown select with frosted glass menu, optional item icons, and full keyboard navigation.",
+      "files": [
+        "Select.tsx",
+        "Select.css",
+        "index.ts",
+        "meta.ts"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible field label."
+        },
+        {
+          "name": "",
+          "type": "",
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Currently selected option value."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "description": "Called when an option is selected."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Validation error message."
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "description": "Secondary hint text."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Disables opening the menu."
+        }
+      ],
+      "variants": [
+        "default"
+      ],
+      "sizes": [
+        "md"
+      ],
+      "states": [
+        "default",
+        "open",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "error"
+      ],
+      "tokensUsed": [
+        "--dt-color-surface",
+        "--dt-color-surface-raised",
+        "--dt-color-surface-hover",
+        "--dt-color-focus-ring",
+        "--dt-shadow-3",
+        "--dt-z-tooltip"
+      ],
+      "a11y": [
+        "Implements role=\"combobox\" + portaled role=\"listbox\" with aria-expanded and aria-selected.",
+        "Supports ArrowUp, ArrowDown, Enter, Space, and Escape keys."
+      ]
+    },
+    {
+      "name": "Skeleton",
+      "category": "Primitives",
+      "description": "Animated shimmer loading placeholder harmonized with both light and dark frosted surfaces.",
+      "files": [
+        "Skeleton.tsx",
+        "Skeleton.css",
+        "index.ts",
+        "meta.ts"
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "",
+          "description": "Layout shape of the placeholder."
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "defaultValue": "4",
+          "description": "Row count for rows variant."
+        }
+      ],
+      "variants": [
+        "rows",
+        "card",
+        "minimal"
+      ],
+      "sizes": [
+        "auto"
+      ],
+      "states": [
+        "loading"
+      ],
+      "tokensUsed": [
+        "--dt-color-surface-subtle",
+        "--dt-color-surface-hover",
+        "--dt-radius-xs",
+        "--dt-duration-slow"
+      ],
+      "a11y": [
+        "Sets aria-busy=\"true\" and aria-label=\"Loading...\" on the container."
+      ]
+    },
+    {
+      "name": "StatusBadge",
+      "category": "Primitives",
+      "description": "DevTrace workflow status pill with bespoke progressive-ring SVG icons for Draft, In-progress, In-review, and Completed.",
+      "files": [
+        "StatusBadge.tsx",
+        "StatusBadge.css",
+        "index.ts",
+        "meta.ts"
+      ],
+      "props": [
+        {
+          "name": "status",
+          "type": "string",
+          "required": true,
+          "description": "Status string mapped to Draft, In-progress, In-review, or Completed."
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Renders only the circular icon with tooltip and aria-label."
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler",
+          "description": "Makes the pill interactive with role=\"button\"."
+        }
+      ],
+      "variants": [
+        "Draft",
+        "In-progress",
+        "In-review",
+        "Completed"
+      ],
+      "sizes": [
+        "pill",
+        "iconOnly"
+      ],
+      "states": [
+        "default",
+        "clickable",
+        "focus-visible"
+      ],
+      "tokensUsed": [
+        "--dt-color-surface-subtle",
+        "--dt-color-warning-bg",
+        "--dt-color-info-bg",
+        "--dt-color-success-bg",
+        "--dt-color-brand-foreground",
+        "--dt-color-focus-ring",
+        "--dt-radius-full"
+      ],
+      "a11y": [
+        "Sets aria-label when iconOnly is true so screen readers announce the status.",
+        "Decorative SVG icons include aria-hidden=\"true\"."
+      ]
+    },
+    {
+      "name": "Switch",
+      "category": "Primitives",
+      "description": "Monochrome binary toggle switch with smooth thumb translation and full ARIA switch semantics.",
+      "files": [
+        "Switch.tsx",
+        "Switch.css",
+        "index.ts",
+        "meta.ts"
+      ],
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": true,
+          "description": "Current on/off state."
+        },
+        {
+          "name": "onChange",
+          "type": "(checked: boolean) => void",
+          "required": true,
+          "description": "Called with next boolean value."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Disables interaction."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Accessible label when no visible label wraps the switch."
+        }
+      ],
+      "variants": [
+        "default"
+      ],
+      "sizes": [
+        "md"
+      ],
+      "states": [
+        "unchecked",
+        "checked",
+        "focus-visible",
+        "disabled"
+      ],
+      "tokensUsed": [
+        "--dt-color-brand",
+        "--dt-color-brand-foreground",
+        "--dt-color-border-strong",
+        "--dt-color-surface-subtle",
+        "--dt-color-focus-ring",
+        "--dt-radius-full"
+      ],
+      "a11y": [
+        "Uses role=\"switch\" with aria-checked reflecting state.",
+        "Supports Space and Enter activation natively as a <button>."
+      ]
+    },
+    {
+      "name": "Table",
+      "category": "Composites",
+      "description": "Generic typed data table inside a borderless frosted-glass surface with tabular numbers, empty state, and keyboard-accessible row clicks.",
+      "files": [
+        "Table.tsx",
+        "Table.css",
+        "index.ts",
+        "meta.ts"
+      ],
+      "props": [
+        {
+          "name": "columns",
+          "type": "TableColumn<T>[]",
+          "required": true,
+          "description": "Column definitions with optional custom render."
+        },
+        {
+          "name": "data",
+          "type": "T[]",
+          "required": true,
+          "description": "Array of rows."
+        },
+        {
+          "name": "rowKey",
+          "type": "(row: T, index: number) => string | number",
+          "required": true,
+          "description": "Unique key extractor."
+        },
+        {
+          "name": "onRowClick",
+          "type": "(row: T) => void",
+          "description": "Makes rows clickable and keyboard focusable."
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "description": "Message rendered when data is empty."
+        },
+        {
+          "name": "showRowArrow",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Shows trailing navigation arrow on clickable rows."
+        }
+      ],
+      "variants": [
+        "default"
+      ],
+      "sizes": [
+        "md"
+      ],
+      "states": [
+        "populated",
+        "empty",
+        "row-hover",
+        "focus-visible"
+      ],
+      "tokensUsed": [
+        "--dt-color-surface",
+        "--dt-color-surface-hover",
+        "--dt-color-border",
+        "--dt-color-text-muted",
+        "--dt-radius-xl",
+        "--dt-shadow-2"
+      ],
+      "a11y": [
+        "Clickable rows support Tab focus and Enter/Space activation.",
+        "Numeric values use font-variant-numeric: tabular-nums."
+      ]
+    },
+    {
+      "name": "Textarea",
+      "category": "Primitives",
+      "description": "Multi-line frosted-glass input sharing Input field semantics, label, helper text, and error handling.",
+      "files": [
+        "Textarea.tsx",
+        "Textarea.css",
+        "index.ts",
+        "meta.ts"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible field label."
+        },
+        {
+          "name": "helperText",
+          "type": "string",
+          "description": "Optional secondary description."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Validation message rendered with role=\"alert\"."
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "defaultValue": "4",
+          "description": "Initial visible rows."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Disables editing."
+        }
+      ],
+      "variants": [
+        "default"
+      ],
+      "sizes": [
+        "md"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "error"
+      ],
+      "tokensUsed": [
+        "--dt-color-surface",
+        "--dt-color-surface-raised",
+        "--dt-color-border",
+        "--dt-color-focus-ring",
+        "--dt-color-danger",
+        "--dt-leading-relaxed"
+      ],
+      "a11y": [
+        "Links label to textarea via generated id.",
+        "Sets aria-invalid and aria-errormessage on validation error."
+      ]
+    },
+    {
+      "name": "Toast",
+      "category": "Composites",
+      "description": "Bottom-center floating frosted-glass pill notification with slide-up enter and slide-down exit animation.",
+      "files": [
+        "Toast.tsx",
+        "Toast.css",
+        "index.ts",
+        "meta.ts"
+      ],
+      "props": [
+        {
+          "name": "type",
+          "type": "",
+          "description": "Icon tone."
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "description": "Short status message."
+        },
+        {
+          "name": "closing",
+          "type": "boolean",
+          "defaultValue": "false",
+          "description": "Triggers exit slide-down animation."
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "description": "Optional dismiss button handler."
+        }
+      ],
+      "variants": [
+        "info",
+        "success",
+        "error"
+      ],
+      "sizes": [
+        "pill"
+      ],
+      "states": [
+        "default",
+        "closing"
+      ],
+      "tokensUsed": [
+        "--dt-color-toast-bg",
+        "--dt-color-toast-text",
+        "--dt-color-success-bg",
+        "--dt-color-danger-bg",
+        "--dt-radius-full",
+        "--dt-shadow-3",
+        "--dt-z-toast"
+      ],
+      "a11y": [
+        "Uses role=\"status\" and aria-live=\"polite\" for non-intrusive announcements.",
+        "Dismiss button includes aria-label=\"Dismiss notification\"."
+      ]
+    }
+  ],
+  "showcase": {
+    "routes": [
+      "#/foundations",
+      "#/tokens",
+      "#/unified",
+      "#/components/Badge",
+      "#/components/Button",
+      "#/components/Card",
+      "#/components/EmptyState",
+      "#/components/ErrorState",
+      "#/components/IconGitHub",
+      "#/components/Input",
+      "#/components/Modal",
+      "#/components/Select",
+      "#/components/Skeleton",
+      "#/components/StatusBadge",
+      "#/components/Switch",
+      "#/components/Table",
+      "#/components/Textarea",
+      "#/components/Toast"
+    ]
+  }
+}

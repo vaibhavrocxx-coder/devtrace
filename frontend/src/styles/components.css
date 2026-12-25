@@ -1,0 +1,1600 @@
+/* ==========================================================================
+   DevTrace — Upgraded Shared Component Styles (Cards, Buttons, Tables, Tabs)
+   ========================================================================== */
+
+/* Card Variants & Hover Motion */
+.dt-card {
+  background: var(--dt-bg-card);
+  border: 1px solid var(--dt-border-subtle);
+  border-radius: var(--dt-radius-lg, 14px);
+  padding: 20px 22px;
+  box-shadow: var(--dt-shadow-card);
+  min-width: 0;
+  transition:
+    transform var(--dur-fast, 150ms) var(--ease-spring),
+    border-color var(--dur-fast, 150ms) ease,
+    box-shadow var(--dur-fast, 150ms) ease,
+    background-color var(--dur-fast, 150ms) ease;
+}
+
+/* Dashboard Fixed-Proportion Layout Grids (Tight, Balanced, No Dead Gaps) */
+.dt-dash-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dt-dash-mid-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.dt-dash-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+@media (max-width: 1060px) {
+  .dt-dash-bottom-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .dt-dash-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .dt-dash-mid-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .dt-dash-stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dt-card-elevated {
+  background: var(--dt-bg-card-elevated);
+  border-color: var(--dt-border-default);
+}
+
+.dt-card-ghost {
+  background: transparent;
+  border-color: var(--dt-border-subtle);
+  box-shadow: none;
+}
+
+.dt-card-danger {
+  border-left: 4px solid var(--dt-red-base);
+}
+
+.dt-card-clickable {
+  cursor: pointer;
+  position: relative;
+  transition:
+    border-color var(--dur-fast, 150ms) ease,
+    background-color var(--dur-fast, 150ms) ease,
+    box-shadow var(--dur-fast, 150ms) ease,
+    transform var(--dur-fast, 100ms) ease;
+}
+
+.dt-card-clickable:hover {
+  border-color: var(--dt-border-default);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+}
+
+.dt-card-clickable:active {
+  transform: scale(0.995);
+}
+
+.dt-card-arrow-hint {
+  opacity: 0;
+  transform: translateX(-4px);
+  color: var(--dt-secondary);
+  transition:
+    opacity var(--dur-fast, 150ms) ease,
+    transform var(--dur-fast, 150ms) var(--ease-spring);
+}
+
+.dt-card-clickable:hover .dt-card-arrow-hint {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--dt-white);
+}
+
+/* Extra-Small Button Variant */
+.dt-btn-xs {
+  padding: 0 10px;
+  height: 28px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+/* Read-only Input Visuals */
+.dt-input-wrapper.is-readonly {
+  background: var(--dt-bg-subtle);
+  border-color: var(--dt-border-subtle);
+  box-shadow: none;
+}
+
+.dt-input-wrapper.is-readonly:focus-within {
+  border-color: var(--dt-border-subtle);
+  background: var(--dt-bg-subtle);
+  box-shadow: none;
+}
+
+.dt-input-wrapper.is-readonly .dt-native-input {
+  color: var(--dt-secondary);
+  cursor: default;
+}
+
+/* Clean Table Wrapper, Sticky Header & Smooth Row Hover (No harsh zebra stripes) */
+.dt-table-wrapper {
+  border-radius: var(--dt-radius-lg, 14px);
+  box-shadow: var(--dt-shadow-card);
+  overflow: hidden;
+}
+
+.dt-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--dt-bg-subtle);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--dt-secondary);
+  border-bottom: 1px solid var(--dt-border-subtle);
+}
+
+.dt-table tbody tr td {
+  border-bottom: 1px solid var(--dt-border-subtle);
+}
+
+.dt-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dt-table tbody tr.dt-row-clickable:hover {
+  background-color: var(--dt-bg-hover);
+}
+
+.dt-row-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  opacity: 0;
+  transform: translateX(-4px);
+  color: var(--dt-secondary);
+  transition:
+    opacity var(--dur-fast, 150ms) ease,
+    transform var(--dur-fast, 150ms) var(--ease-spring);
+}
+
+.dt-table tbody tr.dt-row-clickable:hover .dt-row-arrow {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--dt-white);
+}
+
+/* Tab Bar Navigation (Project Detail & Notifications) */
+.dt-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--dt-border-subtle);
+  overflow-x: auto;
+}
+
+.dt-tab-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--dt-secondary);
+  font-family: var(--dt-font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color var(--dur-fast, 150ms) ease,
+    border-color var(--dur-fast, 150ms) ease,
+    background-color var(--dur-fast, 150ms) ease;
+}
+
+.dt-tab-btn:hover {
+  color: var(--dt-white);
+  background: var(--dt-bg-hover);
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.dt-tab-btn:active {
+  transform: scale(0.98);
+}
+
+.dt-tab-btn.is-active {
+  color: var(--dt-white);
+  font-weight: 600;
+  border-bottom-color: var(--dt-white);
+}
+
+/* Overflow Actions Menu Button (⋮) */
+.dt-overflow-trigger {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--dt-border-subtle);
+  background: var(--dt-bg-card);
+  color: var(--dt-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+  transition: all var(--dur-fast, 150ms) var(--ease-spring, ease);
+}
+
+.dt-overflow-trigger:hover {
+  border-color: var(--dt-border-default);
+  color: var(--dt-white);
+  background: var(--dt-bg-hover);
+}
+
+.dt-overflow-trigger:active {
+  transform: scale(0.96);
+}
+
+.tooltip-container:not(.is-open) {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Issue Status UI (Reference Match: Draft, In-progress, In-review, Completed)
+   ========================================================================== */
+.dt-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px 3px 8px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  transition: all 0.15s ease;
+  user-select: none;
+  border: 1px solid transparent;
+}
+
+.dt-status-pill.icon-only {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 8px;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dt-status-pill.clickable {
+  cursor: pointer;
+}
+
+.dt-status-pill.clickable:hover {
+  filter: brightness(0.96);
+  transform: translateY(-0.5px);
+}
+
+[data-theme="dark"] .dt-status-pill.clickable:hover {
+  filter: brightness(1.1);
+}
+
+/* 1. Draft */
+.dt-status-draft {
+  background: #f1f3f5;
+  color: #374151;
+  border-color: rgba(55, 65, 81, 0.08);
+}
+[data-theme="dark"] .dt-status-draft {
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 2. In-progress */
+.dt-status-in-progress {
+  background: #ffedd5;
+  color: #ea580c;
+  border-color: rgba(234, 88, 12, 0.12);
+}
+[data-theme="dark"] .dt-status-in-progress {
+  background: rgba(234, 88, 12, 0.16);
+  color: #fb923c;
+  border-color: rgba(251, 146, 60, 0.2);
+}
+
+/* 3. In-review */
+.dt-status-in-review {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: rgba(37, 99, 235, 0.12);
+}
+[data-theme="dark"] .dt-status-in-review {
+  background: rgba(37, 99, 235, 0.16);
+  color: #60a5fa;
+  border-color: rgba(96, 165, 250, 0.2);
+}
+
+/* 4. Completed */
+.dt-status-completed {
+  background: #dcfce7;
+  color: #16a34a;
+  border-color: rgba(22, 163, 74, 0.12);
+}
+[data-theme="dark"] .dt-status-completed {
+  background: rgba(22, 163, 74, 0.16);
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.2);
+}
+
+/* ==========================================================================
+   Global Search Suggestions Dropdown & Highlighting
+   ========================================================================== */
+
+.dt-search-highlight {
+  background: rgba(245, 158, 11, 0.28);
+  color: #fde047;
+  font-weight: 700;
+  border-radius: 3px;
+  padding: 0 2.5px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+[data-theme="light"] .dt-search-highlight,
+:root:not([data-theme="dark"]) .dt-search-highlight {
+  background: rgba(217, 119, 6, 0.2);
+  color: #b45309;
+}
+
+.dt-topbar-search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  max-height: 480px;
+  overflow-y: auto;
+  z-index: 1050;
+  padding: 6px 0 0 0;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.18);
+  border-radius: 12px;
+  background: var(--dt-bg-dropdown, #18181b);
+  border: 1px solid var(--dt-border-default);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (max-width: 960px) {
+  .dt-topbar-search-dropdown {
+    right: 0;
+    left: auto;
+    width: min(360px, calc(100vw - 32px));
+  }
+}
+
+.dt-search-section-header {
+  padding: 7px 14px 4px;
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dt-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+}
+
+.dt-search-section-header--divider {
+  border-top: 1px solid var(--dt-border-subtle);
+  margin-top: 4px;
+  padding-top: 8px;
+}
+
+.dt-search-option-row {
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border-radius: 0;
+  text-align: left;
+  width: 100%;
+  box-sizing: border-box;
+  transition: background-color 0.12s ease;
+  user-select: none;
+}
+
+.dt-search-option-row:hover,
+.dt-search-option-row.is-highlighted {
+  background-color: var(--soodoh-elevated-10, rgba(252, 252, 252, 0.08));
+}
+
+.dt-search-project-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--dt-surface-2, var(--dt-bg-subtle));
+  border: 1px solid var(--dt-border-subtle);
+  color: var(--dt-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 650;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.dt-search-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dt-white);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+
+.dt-search-item-desc {
+  font-size: 11.5px;
+  color: var(--dt-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+
+.dt-search-item-meta {
+  font-size: 11px;
+  color: var(--dt-secondary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.35;
+}
+
+.dt-search-item-meta-dot {
+  opacity: 0.6;
+}
+
+.dt-search-dropdown-footer {
+  padding: 7px 14px;
+  border-top: 1px solid var(--dt-border-subtle);
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--dt-secondary);
+  background: var(--dt-bg-subtle);
+  border-bottom-left-radius: 11px;
+  border-bottom-right-radius: 11px;
+}
+
+.dt-search-kbd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  background: var(--dt-surface-2, rgba(252, 252, 252, 0.08));
+  border: 1px solid var(--dt-border-subtle);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: var(--dt-font-mono, monospace);
+  color: var(--dt-secondary);
+}
+
+/* ==========================================================================
+   Action Dropdown Menu (Recent Issues & Table Row Actions)
+   ========================================================================== */
+
+@keyframes dt-action-menu-in-down {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dt-action-menu-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dt-action-dropdown-menu {
+  position: fixed;
+  min-width: 156px;
+  background: var(--dt-bg-dropdown, #141416);
+  border: 1px solid var(--dt-border-strong, rgba(255, 255, 255, 0.12));
+  border-radius: 11px;
+  padding: 6px;
+  box-shadow: 0 14px 38px -4px rgba(0, 0, 0, 0.65), 0 4px 16px -2px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 9999;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+[data-theme='light'] .dt-action-dropdown-menu {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 14px 38px -4px rgba(0, 0, 0, 0.14), 0 4px 14px -2px rgba(0, 0, 0, 0.06);
+}
+
+.dt-action-dropdown-menu.is-down {
+  animation: dt-action-menu-in-down 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: top right;
+}
+
+.dt-action-dropdown-menu.is-up {
+  animation: dt-action-menu-in-up 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: bottom right;
+}
+
+.dt-action-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 33px;
+  padding: 0 10px;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  font-family: var(--dt-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dt-light, #e2e8f0);
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+[data-theme='light'] .dt-action-menu-item {
+  color: #1e293b;
+}
+
+.dt-action-menu-item:hover {
+  background: var(--dt-bg-hover, rgba(255, 255, 255, 0.08));
+  color: var(--dt-white, #ffffff);
+}
+
+[data-theme='light'] .dt-action-menu-item:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #0f172a;
+}
+
+.dt-action-menu-item:active {
+  transform: scale(0.98);
+}
+
+.dt-action-item-icon {
+  flex-shrink: 0;
+  color: var(--dt-secondary);
+  transition: color 0.14s ease, transform 0.14s ease;
+}
+
+.dt-action-menu-item:hover .dt-action-item-icon {
+  color: var(--dt-white);
+  transform: scale(1.08);
+}
+
+[data-theme='light'] .dt-action-menu-item:hover .dt-action-item-icon {
+  color: #0f172a;
+}
+
+.dt-action-menu-item:hover .dt-action-item-icon-blue {
+  color: var(--dt-blue-base, #3b82f6) !important;
+}
+
+.dt-action-menu-item-danger {
+  color: var(--dt-red-light, #f87171) !important;
+}
+
+.dt-action-menu-item-danger .dt-action-item-icon {
+  color: var(--dt-red-light, #f87171) !important;
+}
+
+.dt-action-menu-item-danger:hover {
+  background: var(--dt-red-bg, rgba(239, 68, 68, 0.14)) !important;
+  color: #ef4444 !important;
+}
+
+.dt-action-menu-item-danger:hover .dt-action-item-icon {
+  color: #ef4444 !important;
+  transform: scale(1.1);
+}
+
+.dt-action-menu-divider {
+  height: 1px;
+  background: var(--dt-border-subtle, rgba(255, 255, 255, 0.08));
+  margin: 3px 4px;
+}
+
+[data-theme='light'] .dt-action-menu-divider {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.dt-action-trigger-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--dt-secondary);
+  cursor: pointer;
+  padding: 5px 7px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dt-action-trigger-btn:hover {
+  background: var(--dt-bg-hover, rgba(255, 255, 255, 0.06));
+  color: var(--dt-white);
+  border-color: var(--dt-border-subtle);
+}
+
+[data-theme='light'] .dt-action-trigger-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #0f172a;
+}
+
+.dt-action-trigger-btn.is-active {
+  background: var(--dt-bg-hover, rgba(255, 255, 255, 0.1));
+  color: var(--dt-white);
+  border-color: var(--dt-border-default);
+  box-shadow: 0 0 0 1px var(--dt-border-default);
+}
+
+[data-theme='light'] .dt-action-trigger-btn.is-active {
+  background: rgba(0, 0, 0, 0.08);
+  color: #0f172a;
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+/* DevTrace Toggle Switch (Monochromatic) */
+.dt-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  min-width: 44px;
+  padding: 2px;
+  border-radius: 9999px;
+  background: var(--dt-surface-2, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--dt-border-default, rgba(255, 255, 255, 0.14));
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.dt-toggle:hover:not(:disabled) {
+  border-color: var(--dt-border-strong, rgba(255, 255, 255, 0.28));
+}
+
+.dt-toggle:focus-visible {
+  box-shadow: 0 0 0 2px var(--dt-bg-canvas, #0c0c0e), 0 0 0 4px var(--dt-white, #ffffff);
+}
+
+.dt-toggle.checked,
+.dt-toggle.dt-toggle-primary.checked {
+  background: var(--dt-white, #fcfcfc) !important;
+  border-color: var(--dt-white, #fcfcfc) !important;
+}
+
+[data-theme='light'] .dt-toggle {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+[data-theme='light'] .dt-toggle.checked,
+[data-theme='light'] .dt-toggle.dt-toggle-primary.checked {
+  background: #09090b !important;
+  border-color: #09090b !important;
+}
+
+.dt-toggle-thumb {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--dt-secondary, #9ca3af);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+  transform: translateX(0);
+  flex-shrink: 0;
+}
+
+.dt-toggle.checked .dt-toggle-thumb,
+.dt-toggle.dt-toggle-primary.checked .dt-toggle-thumb {
+  background: var(--dt-black, #0c0c0e) !important;
+  transform: translateX(20px) !important;
+}
+
+[data-theme='light'] .dt-toggle.checked .dt-toggle-thumb,
+[data-theme='light'] .dt-toggle.dt-toggle-primary.checked .dt-toggle-thumb {
+  background: #ffffff !important;
+  transform: translateX(20px) !important;
+}
+
+.dt-toggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Inline Issue Field Pickers (Priority & Status interactive table cells)
+   ========================================================================== */
+.dt-inline-picker-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 9999px;
+  position: relative;
+  outline: none;
+  transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+  user-select: none;
+  text-align: left;
+}
+
+.dt-inline-picker-btn:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-0.5px);
+}
+
+[data-theme='light'] .dt-inline-picker-btn:hover:not(:disabled) {
+  filter: brightness(0.96);
+  transform: translateY(-0.5px);
+}
+
+.dt-inline-picker-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.dt-inline-picker-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--dt-accent, #3b82f6);
+}
+
+.dt-inline-picker-btn.loading {
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.dt-inline-picker-chevron {
+  opacity: 0.45;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease;
+  color: var(--dt-secondary);
+  flex-shrink: 0;
+}
+
+.dt-inline-picker-btn:hover .dt-inline-picker-chevron {
+  opacity: 0.9;
+  color: var(--dt-white);
+}
+
+[data-theme='light'] .dt-inline-picker-btn:hover .dt-inline-picker-chevron {
+  color: #111827;
+}
+
+.dt-inline-picker-chevron.open {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.dt-inline-picker-menu {
+  position: fixed;
+  z-index: 9999;
+  min-width: 155px;
+  background: var(--dt-bg-dropdown, #141414);
+  border: 1px solid var(--dt-border-default);
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: var(--dt-shadow-modal);
+  backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  animation: dt-soodoh-menu-pop 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+[data-theme='light'] .dt-inline-picker-menu {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset, 0 18px 40px -12px rgba(36, 48, 82, 0.18), 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.dt-inline-picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 9px;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.12s ease, transform 0.1s ease;
+  color: var(--dt-light);
+  font-family: var(--dt-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+.dt-inline-picker-item:hover {
+  background: var(--soodoh-elevated-10, rgba(255, 255, 255, 0.08));
+  color: var(--dt-white);
+}
+
+[data-theme='light'] .dt-inline-picker-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #111827;
+}
+
+.dt-inline-picker-item.selected {
+  background: var(--soodoh-elevated-7, rgba(255, 255, 255, 0.05));
+}
+
+[data-theme='light'] .dt-inline-picker-item.selected {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+/* ==========================================================================
+   Global Luminous Atmosphere Surface Refinement (Light Theme)
+   4-Tier Glassmorphism Hierarchy:
+   1. Glass Cards  2. Glass Panels  3. Floating Pills  4. Floating Overlays
+   Preserves existing design system, icons, layouts, and interactions.
+   ========================================================================== */
+
+/* 1. Glass Cards — borderless translucent glass blending seamlessly with the background */
+:root[data-theme="light"] .dt-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.66) 0%,
+    rgba(255, 255, 255, 0.34) 48%,
+    rgba(255, 255, 255, 0.54) 100%
+  );
+  border: none;
+  border-radius: 18px;
+  padding: 15px 18px;
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  box-shadow:
+    0 10px 28px -10px rgba(64, 86, 140, 0.11),
+    0 24px 48px -20px rgba(80, 100, 160, 0.14);
+}
+
+/* Circular soft white icon chips inside stat cards */
+:root[data-theme="light"] .dt-dash-stats-grid > .dt-card > div > div:first-child {
+  border-radius: 9999px !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.50) 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 12px -4px rgba(64, 86, 140, 0.14) !important;
+  color: #0f1219 !important;
+}
+
+/* Date chip pill in page header */
+:root[data-theme="light"] .dt-page-header button:not(.dt-btn-primary) {
+  border-radius: 9999px !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.48) 100%) !important;
+  border: none !important;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: 0 6px 16px -6px rgba(64, 86, 140, 0.13) !important;
+  color: #1f2736 !important;
+}
+
+/* Primary action pill buttons — sleek smooth obsidian capsule (no white glare band) */
+:root[data-theme="light"] .dt-btn-primary {
+  background: linear-gradient(180deg, #273041 0%, #161b26 52%, #0e1118 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 6px 18px -4px rgba(15, 18, 25, 0.36),
+    0 2px 6px rgba(15, 18, 25, 0.14);
+}
+
+:root[data-theme="light"] .dt-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #323e54 0%, #1d2433 52%, #131822 100%) !important;
+  opacity: 1;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 8px 22px -4px rgba(15, 18, 25, 0.42),
+    0 3px 8px rgba(15, 18, 25, 0.18);
+}
+
+/* Floating capsule links & triggers (borderless) */
+:root[data-theme="light"] .dt-text-link,
+:root[data-theme="light"] .dt-overflow-trigger {
+  border-radius: 9999px !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.48) 100%) !important;
+  border: none !important;
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow: 0 5px 14px -5px rgba(64, 86, 140, 0.13) !important;
+  color: #2b3446 !important;
+}
+
+:root[data-theme="light"] .dt-text-link:hover,
+:root[data-theme="light"] .dt-overflow-trigger:hover {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.72) 100%) !important;
+  color: #0f1219 !important;
+}
+
+/* Soft capsule status & semantic badges (no white edge highlight) */
+:root[data-theme="light"] .dt-badge,
+:root[data-theme="light"] .dt-status-pill {
+  border-radius: 9999px;
+  backdrop-filter: blur(14px) saturate(165%);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  box-shadow: 0 2px 6px -2px rgba(64, 86, 140, 0.09);
+}
+
+/* Crisp slim icon stroke harmony (keeps exact same Lucide icons) */
+:root[data-theme="light"] svg.lucide {
+  shape-rendering: geometricPrecision;
+  stroke-width: 1.75;
+}
+
+/* 2. Glass Panels — borderless translucent panels with soft ambient depth */
+:root[data-theme="light"] .dt-card-elevated {
+  background: rgba(255, 255, 255, 0.64);
+  border: none;
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  box-shadow:
+    0 10px 26px -10px rgba(72, 92, 138, 0.10),
+    0 22px 44px -18px rgba(72, 92, 138, 0.14);
+}
+
+:root[data-theme="light"] .dt-card-ghost {
+  background: transparent;
+  border: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .dt-card-clickable:hover {
+  background: rgba(255, 255, 255, 0.68);
+  border: none;
+  box-shadow:
+    0 10px 26px -8px rgba(72, 92, 138, 0.12),
+    0 20px 42px -16px rgba(72, 92, 138, 0.16);
+}
+
+/* Topbar — seamless continuous page (no horizontal line below topbar) */
+:root[data-theme="light"] .dt-topbar {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .dt-topbar-search {
+  background: rgba(255, 255, 255, 0.62);
+  border: none;
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  box-shadow: 0 5px 14px -5px rgba(72, 92, 138, 0.12);
+}
+
+:root[data-theme="light"] .dt-topbar-search:hover,
+:root[data-theme="light"] .dt-topbar-search:focus-within,
+:root[data-theme="light"] .dt-topbar-search.is-active {
+  background: rgba(255, 255, 255, 0.86);
+  border: none;
+  box-shadow: 0 8px 22px -6px rgba(72, 92, 138, 0.16);
+}
+
+/* 4. Floating Overlays — borderless translucent white, soft depth */
+:root[data-theme="light"] .dt-topbar-search-dropdown,
+:root[data-theme="light"] .dt-soodoh-dropdown-menu,
+:root[data-theme="light"] .dt-action-menu,
+:root[data-theme="light"] .dt-inline-picker-menu,
+:root[data-theme="light"] [role="menu"] {
+  background: rgba(255, 255, 255, 0.94);
+  border: none;
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  box-shadow:
+    0 12px 28px -8px rgba(36, 48, 82, 0.12),
+    0 28px 54px -16px rgba(36, 48, 82, 0.20);
+}
+
+/* Inputs, Textareas, Selects & Dropdown Triggers — borderless frosted glass */
+:root[data-theme="light"] .dt-input-wrapper,
+:root[data-theme="light"] .dt-soodoh-dropdown {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.38) 52%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  border: none;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: 0 5px 14px -5px rgba(64, 86, 140, 0.11);
+}
+
+:root[data-theme="light"] .dt-input-wrapper:hover,
+:root[data-theme="light"] .dt-soodoh-dropdown:hover:not(:disabled) {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.54) 52%,
+    rgba(255, 255, 255, 0.74) 100%
+  );
+  border: none;
+}
+
+:root[data-theme="light"] .dt-input-wrapper:focus-within,
+:root[data-theme="light"] .dt-soodoh-dropdown.is-open,
+:root[data-theme="light"] .dt-soodoh-dropdown:focus-visible {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.82) 100%);
+  border: none;
+  box-shadow:
+    0 0 0 3px rgba(173, 191, 236, 0.28),
+    0 8px 20px -6px rgba(64, 86, 140, 0.14);
+}
+
+/* Modals & Dialogs — airy frosted backdrop + floating glass overlay container */
+:root[data-theme="light"] .dt-modal-backdrop {
+  background: rgba(15, 23, 42, 0.16);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+:root[data-theme="light"] .dt-modal-container,
+:root[data-theme="light"] .dt-modal-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(28px) saturate(155%);
+  -webkit-backdrop-filter: blur(28px) saturate(155%);
+  border: none;
+  border-radius: 20px;
+  box-shadow:
+    0 32px 72px -18px rgba(36, 48, 82, 0.22),
+    0 10px 24px -6px rgba(15, 23, 42, 0.08);
+}
+
+/* Avoid expensive nested blur stacks inside cards across all pages */
+:root[data-theme="light"] .dt-card .dt-card {
+  background: rgba(255, 255, 255, 0.52);
+  border: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 2px 10px -4px rgba(64, 86, 140, 0.08);
+}
+
+/* Tables (Borderless translucent panel blending with page background) */
+:root[data-theme="light"] .dt-table-wrapper {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.66) 0%,
+    rgba(255, 255, 255, 0.34) 48%,
+    rgba(255, 255, 255, 0.54) 100%
+  );
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: none;
+  box-shadow:
+    0 12px 30px -12px rgba(64, 86, 140, 0.12),
+    0 24px 48px -20px rgba(80, 100, 160, 0.15);
+}
+
+:root[data-theme="light"] .dt-table thead th {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(242, 247, 255, 0.34) 100%);
+  border-bottom-color: rgba(148, 163, 198, 0.14);
+}
+
+:root[data-theme="light"] .dt-table tbody tr td {
+  border-bottom-color: rgba(148, 163, 198, 0.14);
+}
+
+:root[data-theme="light"] .dt-table tbody tr.dt-row-clickable:hover {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.68) 0%, rgba(240, 246, 255, 0.44) 100%);
+}
+
+/* Secondary, Outline & Ghost pill buttons (borderless frosted white) */
+:root[data-theme="light"] .dt-btn-secondary,
+:root[data-theme="light"] .dt-btn-outline {
+  background: rgba(255, 255, 255, 0.72) !important;
+  color: #0f1219 !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 5px 14px -5px rgba(64, 82, 128, 0.12);
+}
+
+:root[data-theme="light"] .dt-btn-secondary:hover:not(:disabled),
+:root[data-theme="light"] .dt-btn-outline:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+
+:root[data-theme="light"] .dt-btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.62) !important;
+  color: #0f1219 !important;
+}
+
+:root[data-theme="light"] .dt-toggle.checked,
+:root[data-theme="light"] .dt-toggle.dt-toggle-primary.checked {
+  background: linear-gradient(180deg, #1b202b 0%, #0d1016 100%) !important;
+  border-color: #0d1016 !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.22) inset, 0 2px 8px rgba(15, 18, 25, 0.28);
+}
+
+:root[data-theme="light"] .dt-auth-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.44) 48%,
+    rgba(255, 255, 255, 0.62) 100%
+  );
+  border: none;
+  border-radius: 22px;
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  box-shadow: 0 24px 54px -16px rgba(64, 82, 128, 0.16);
+}
+
+/* Tabs — shared across Project Detail & Notifications */
+:root[data-theme="light"] .dt-tabs-bar {
+  border-bottom-color: rgba(148, 163, 198, 0.18);
+}
+
+:root[data-theme="light"] .dt-tab-btn {
+  color: #5e6a80;
+}
+
+:root[data-theme="light"] .dt-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.56);
+  color: #0f1219;
+}
+
+:root[data-theme="light"] .dt-tab-btn.is-active {
+  color: #0f1219;
+  border-bottom-color: #0f1219;
+}
+
+/* Loading skeletons harmonized with icy-blue atmosphere */
+:root[data-theme="light"] .dt-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.42) 25%,
+    rgba(255, 255, 255, 0.78) 50%,
+    rgba(255, 255, 255, 0.42) 75%
+  );
+  background-size: 400% 100%;
+}
+
+/* Status Pills — delicate inset highlight while keeping exact semantic hues */
+:root[data-theme="light"] .dt-status-pill {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65) inset;
+}
+
+/* Optical sharpness for existing icons (no icon replacements or resizes) */
+svg.lucide {
+  shape-rendering: geometricPrecision;
+}
+
+/* Custom scrollbar harmony in light theme */
+:root[data-theme="light"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:root[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.22);
+}
+
+:root[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 0.36);
+}
+
+/* Shared Package Chip (Frontend & Backend Codebase Overview) */
+.dt-pkg-chip {
+  padding: 8px 12px;
+  background: var(--dt-pkg-chip-bg);
+  border: none;
+  border-radius: 10px;
+  box-shadow: var(--dt-pkg-chip-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dt-pkg-chip:hover {
+  background: var(--dt-pkg-chip-bg-hover);
+}
+
+/* ==========================================================================
+   Global Luminous Obsidian Atmosphere Surface Refinement (Dark Theme Twin)
+   Exact mirror of Light Theme 4-Tier Glassmorphism Hierarchy:
+   1. Glass Cards  2. Glass Panels  3. Floating Pills  4. Floating Overlays
+   ========================================================================== */
+
+/* 1. Glass Cards — pure borderless dark translucent glass (no white hairline edge) */
+:root[data-theme="dark"] .dt-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.062) 0%,
+    rgba(255, 255, 255, 0.026) 48%,
+    rgba(255, 255, 255, 0.044) 100%
+  );
+  border: none;
+  border-radius: 18px;
+  padding: 15px 18px;
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.56);
+}
+
+/* Circular frosted dark icon chips inside stat cards */
+:root[data-theme="dark"] .dt-dash-stats-grid > .dt-card > div > div:first-child {
+  border-radius: 9999px !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.45) !important;
+  color: #f4f6fb !important;
+}
+
+/* Date chip pill in page header */
+:root[data-theme="dark"] .dt-page-header button:not(.dt-btn-primary) {
+  border-radius: 9999px !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.045) 100%) !important;
+  border: none !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.42) !important;
+  color: #dce3ef !important;
+}
+
+/* Primary action pill buttons — sleek luminous pearl capsule (inverse of light obsidian pill) */
+:root[data-theme="dark"] .dt-btn-primary {
+  background: linear-gradient(180deg, #ffffff 0%, #edf1f8 56%, #dde4f0 100%) !important;
+  color: #0b0e16 !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 6px 18px -4px rgba(0, 0, 0, 0.52),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="dark"] .dt-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f7fc 56%, #e7ecf5 100%) !important;
+  opacity: 1;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 8px 22px -4px rgba(0, 0, 0, 0.6),
+    0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Floating capsule links & triggers (borderless frosted dark) */
+:root[data-theme="dark"] .dt-text-link,
+:root[data-theme="dark"] .dt-overflow-trigger {
+  border-radius: 9999px !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.045) 100%) !important;
+  border: none !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 5px 14px -5px rgba(0, 0, 0, 0.42) !important;
+  color: #d5dce8 !important;
+}
+
+:root[data-theme="dark"] .dt-text-link:hover,
+:root[data-theme="dark"] .dt-overflow-trigger:hover {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%) !important;
+  color: #ffffff !important;
+}
+
+/* Soft capsule status & semantic badges */
+:root[data-theme="dark"] .dt-badge,
+:root[data-theme="dark"] .dt-status-pill {
+  border-radius: 9999px;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.32);
+}
+
+/* Crisp slim icon stroke harmony */
+:root[data-theme="dark"] svg.lucide {
+  shape-rendering: geometricPrecision;
+  stroke-width: 1.75;
+}
+
+/* 2. Glass Panels */
+:root[data-theme="dark"] .dt-card-elevated {
+  background: rgba(255, 255, 255, 0.072);
+  border: none;
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.56);
+}
+
+:root[data-theme="dark"] .dt-card-ghost {
+  background: transparent;
+  border: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .dt-card-clickable:hover {
+  background: rgba(255, 255, 255, 0.082);
+  border: none;
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Topbar — seamless continuous page (no horizontal line below topbar) */
+:root[data-theme="dark"] .dt-topbar {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .dt-topbar-search {
+  background: rgba(255, 255, 255, 0.068);
+  border: none;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 5px 14px -5px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme="dark"] .dt-topbar-search:hover,
+:root[data-theme="dark"] .dt-topbar-search:focus-within,
+:root[data-theme="dark"] .dt-topbar-search.is-active {
+  background: rgba(255, 255, 255, 0.11);
+  border: none;
+  box-shadow:
+    0 0 0 3px rgba(130, 160, 235, 0.18),
+    0 8px 22px -6px rgba(0, 0, 0, 0.48);
+}
+
+/* 4. Floating Overlays — borderless elevated dark obsidian glass */
+:root[data-theme="dark"] .dt-topbar-search-dropdown,
+:root[data-theme="dark"] .dt-soodoh-dropdown-menu,
+:root[data-theme="dark"] .dt-action-dropdown-menu,
+:root[data-theme="dark"] .dt-action-menu,
+:root[data-theme="dark"] .dt-inline-picker-menu,
+:root[data-theme="dark"] [role="menu"] {
+  background: rgba(18, 22, 33, 0.94);
+  border: none;
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  box-shadow:
+    0 14px 32px -8px rgba(0, 0, 0, 0.56),
+    0 28px 56px -16px rgba(0, 0, 0, 0.72);
+}
+
+/* Inputs, Textareas, Selects & Dropdown Triggers — borderless dark frosted glass */
+:root[data-theme="dark"] .dt-input-wrapper,
+:root[data-theme="dark"] .dt-soodoh-dropdown {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.072) 0%,
+    rgba(255, 255, 255, 0.032) 52%,
+    rgba(255, 255, 255, 0.052) 100%
+  );
+  border: none;
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  box-shadow: 0 5px 14px -5px rgba(0, 0, 0, 0.38);
+}
+
+:root[data-theme="dark"] .dt-input-wrapper:hover,
+:root[data-theme="dark"] .dt-soodoh-dropdown:hover:not(:disabled) {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.105) 0%,
+    rgba(255, 255, 255, 0.055) 52%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  border: none;
+}
+
+:root[data-theme="dark"] .dt-input-wrapper:focus-within,
+:root[data-theme="dark"] .dt-soodoh-dropdown.is-open,
+:root[data-theme="dark"] .dt-soodoh-dropdown:focus-visible {
+  background: rgba(255, 255, 255, 0.10);
+  border: none;
+  box-shadow:
+    0 0 0 3px rgba(130, 160, 235, 0.22),
+    0 8px 20px -6px rgba(0, 0, 0, 0.45);
+}
+
+/* Modals & Dialogs — frosted dark backdrop + elevated glass overlay */
+:root[data-theme="dark"] .dt-modal-backdrop {
+  background: rgba(5, 7, 12, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+:root[data-theme="dark"] .dt-modal-container,
+:root[data-theme="dark"] .dt-modal-panel {
+  background: rgba(18, 22, 33, 0.92);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.74);
+}
+
+/* Avoid expensive nested blur stacks inside cards */
+:root[data-theme="dark"] .dt-card .dt-card {
+  background: rgba(255, 255, 255, 0.042);
+  border: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.32);
+}
+
+/* Tables (Borderless translucent dark glass panel) */
+:root[data-theme="dark"] .dt-table-wrapper {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.062) 0%,
+    rgba(255, 255, 255, 0.026) 48%,
+    rgba(255, 255, 255, 0.044) 100%
+  );
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  border: none;
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.56);
+}
+
+:root[data-theme="dark"] .dt-table thead th {
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom-color: rgba(255, 255, 255, 0.065);
+}
+
+:root[data-theme="dark"] .dt-table tbody tr td {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="dark"] .dt-table tbody tr.dt-row-clickable:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Secondary, Outline & Ghost pill buttons (borderless frosted dark) */
+:root[data-theme="dark"] .dt-btn-secondary,
+:root[data-theme="dark"] .dt-btn-outline {
+  background: rgba(255, 255, 255, 0.085) !important;
+  color: #f4f6fb !important;
+  border: none !important;
+  border-radius: 9999px !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 5px 14px -5px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme="dark"] .dt-btn-secondary:hover:not(:disabled),
+:root[data-theme="dark"] .dt-btn-outline:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.145) !important;
+}
+
+:root[data-theme="dark"] .dt-btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f4f6fb !important;
+}
+
+:root[data-theme="dark"] .dt-auth-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.068) 0%,
+    rgba(255, 255, 255, 0.028) 48%,
+    rgba(255, 255, 255, 0.048) 100%
+  );
+  border: none;
+  border-radius: 22px;
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.64);
+}
+
+/* Tabs — shared across Project Detail & Notifications */
+:root[data-theme="dark"] .dt-tabs-bar {
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+}
+
+:root[data-theme="dark"] .dt-tab-btn {
+  color: #8f9bb0;
+}
+
+:root[data-theme="dark"] .dt-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.065);
+  color: #f4f6fb;
+}
+
+:root[data-theme="dark"] .dt-tab-btn.is-active {
+  color: #f4f6fb;
+  border-bottom-color: #f4f6fb;
+}
+
+/* Loading skeletons harmonized with obsidian atmosphere */
+:root[data-theme="dark"] .dt-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.10) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 400% 100%;
+}
+
+/* Custom scrollbar harmony in dark theme */
+:root[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+
+
+

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="DevTrace — BUILD · TRACK · SHIP. Developer-focused project management and development-tracking platform." />
+    <title>DevTrace — BUILD · TRACK · SHIP</title>
+    <script>
+      (function() {
+        try {
+          const theme = localStorage.getItem('devtrace_theme') || 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          if (theme === 'light') {
+            document.documentElement.classList.add('light-theme');
+            document.documentElement.classList.remove('dark-theme');
+            document.documentElement.style.colorScheme = 'light';
+          } else {
+            document.documentElement.classList.add('dark-theme');
+            document.documentElement.classList.remove('light-theme');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+          const isCollapsed = localStorage.getItem('devtrace_sidebar_collapsed') === 'true';
+          if (isCollapsed) {
+            document.documentElement.classList.add('sidebar-collapsed');
+          } else {
+            document.documentElement.classList.remove('sidebar-collapsed');
+          }
+          document.documentElement.classList.add('preload');
+          window.addEventListener('DOMContentLoaded', function() {
+            requestAnimationFrame(function() {
+              requestAnimationFrame(function() {
+                document.documentElement.classList.remove('preload');
+              });
+            });
+          });
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      /* Critical pre-paint styles: Prevents any flash of sidebar or layout jump across themes */
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        width: 100%;
+      }
+      body {
+        background-color: #EEF8FF;
+        background: linear-gradient(135deg, #EAF3FF 0%, #F0ECFA 50%, #EEF6FF 100%);
+        color: #1e293b;
+      }
+      html[data-theme="dark"] body,
+      :root:not([data-theme="light"]) body {
+        background-color: #0a0c12;
+        background: linear-gradient(180deg, #0b0e16 0%, #10111c 54%, #090d16 100%);
+        color: #f4f6fb;
+      }
+      html.sidebar-collapsed body {
+        background: linear-gradient(135deg, #EAF3FF 0%, #F0ECFA 50%, #EEF6FF 100%);
+      }
+      html[data-theme="dark"].sidebar-collapsed body,
+      :root:not([data-theme="light"]).sidebar-collapsed body {
+        background: linear-gradient(180deg, #0b0e16 0%, #10111c 54%, #090d16 100%);
+      }
+      .dt-sidebar {
+        background-color: transparent;
+        color: #1e293b;
+      }
+      html[data-theme="dark"] .dt-sidebar,
+      :root:not([data-theme="light"]) .dt-sidebar {
+        background-color: transparent;
+        color: #f4f6fb;
+      }
+      html.sidebar-collapsed .dt-sidebar {
+        width: 56px;
+      }
+      html.sidebar-collapsed .dt-app-shell {
+        display: flex;
+      }
+    </style>
+    <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+    <link rel="apple-touch-icon" href="/favicon.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
