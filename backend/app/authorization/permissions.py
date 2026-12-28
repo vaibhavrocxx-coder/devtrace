@@ -10,18 +10,16 @@ def is_project_owner(project: ProjectInfo, user: UserInfo) -> bool:
         return False
     owner = (project.owner_user_id or "").strip().lower()
     u = (user.user_id or "").strip().lower()
-    if u == owner:
-        return True
-    if u in ("opo", "vaibhav") and owner in ("opo", "vaibhav", ""):
-        return True
-    return False
+    if not owner or not u:
+        return False
+    return u == owner
 
 
 def require_project_access(
     db: Session,
     project_id: str,
     user: UserInfo,
-    owner_only: bool = False,
+    owner_only: bool = True,
 ) -> ProjectInfo:
     project = db.query(ProjectInfo).filter(ProjectInfo.project_id == project_id).first()
     if not project:

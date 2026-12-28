@@ -48,7 +48,7 @@ import {
 } from '../../services/api';
 import { CreateIssueModal } from './CreateIssueModal';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
-import { getDefaultDemoAttachments } from '../../data/defaultDemoAttachments';
+import { registerCacheClearer } from '../../utils/cacheRegistry';
 
 export interface AttachmentItem {
   id: string;
@@ -66,7 +66,7 @@ function getAttachmentStorageKey(issueId: string): string {
 }
 
 function formatIssueDate(isoString?: string): string {
-  if (!isoString) return '23 Sep 2026';
+  if (!isoString) return '—';
   try {
     const d = new Date(isoString);
     if (isNaN(d.getTime())) return isoString;
@@ -85,13 +85,12 @@ function formatCommentTimestamp(dateStr?: string, fallbackEntryDate?: string): s
     if (dateStr.includes(':') || dateStr.toLowerCase().includes('am') || dateStr.toLowerCase().includes('pm')) {
       return dateStr;
     }
-    const parsed = formatIssueDate(dateStr);
-    if (parsed) return `${parsed}, 4:10 PM`;
+    return formatIssueDate(dateStr);
   }
   if (fallbackEntryDate) {
-    return `${formatIssueDate(fallbackEntryDate)}, 4:10 PM`;
+    return formatIssueDate(fallbackEntryDate);
   }
-  return '23 Sep 2026, 4:10 PM';
+  return '—';
 }
 
 function formatAttachmentSize(bytes: number): string {
@@ -144,6 +143,11 @@ const issueMemoryCache = new Map<
   string,
   { issue: IssueDetail; timestamp: number }
 >();
+
+export function clearIssueDetailCache(): void {
+  issueMemoryCache.clear();
+}
+registerCacheClearer(clearIssueDetailCache);
 
 export const IssueDetailPage: React.FC = () => {
   const { issueId } = useParams<{ issueId: string }>();
@@ -206,6 +210,7 @@ export const IssueDetailPage: React.FC = () => {
     title: string;
     subtitle: string;
     timestamp: string;
+    refId?: string;
   };
   const [activityLog, setActivityLog] = useState<ActivityEventEntry[]>([]);
 
@@ -229,7 +234,8 @@ export const IssueDetailPage: React.FC = () => {
     targetIssueId: string,
     kind: ActivityEventEntry['kind'],
     title: string,
-    subtitle: string
+    subtitle: string,
+    refId?: string
   ) => {
     const entry: ActivityEventEntry = {
       id: `act-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -237,6 +243,7 @@ export const IssueDetailPage: React.FC = () => {
       title,
       subtitle,
       timestamp: formatActivityNow(),
+      ...(refId ? { refId } : {}),
     };
     setActivityLog((prev) => {
       const next = [...prev, entry].slice(-30);
@@ -334,9 +341,6 @@ export const IssueDetailPage: React.FC = () => {
           }
         } catch {
           loadedAttachments = [];
-        }
-        if (loadedAttachments.length === 0) {
-          loadedAttachments = getDefaultDemoAttachments(detail.issue_id);
         }
         setAttachments(loadedAttachments);
 
@@ -582,7 +586,8 @@ export const IssueDetailPage: React.FC = () => {
         issue.issue_id,
         'attachment_add',
         'Attachment added',
-        `${creatorName} attached ${item.name} (${item.sizeLabel}).`
+        `${creatorName} attached ${item.name} (${item.sizeLabel}).`,
+        `attachment-${item.id}`
       );
     });
 
@@ -642,7 +647,8 @@ export const IssueDetailPage: React.FC = () => {
         issue.issue_id,
         'comment_add',
         'Comment added',
-        `${creatorName} added a comment.`
+        `${creatorName} added a comment.`,
+        `comment-${created.comment_id}`
       );
       setNewComment('');
       showToast('Comment added.', 'success');
@@ -917,44 +923,48 @@ export const IssueDetailPage: React.FC = () => {
     return <MessageSquare size={14} />;
   };
 
-  const hasLoggedAnyCommentAdd = activityLog.some((e) => e.kind === 'comment_add');
-  const hasLoggedAnyAttachmentAdd = activityLog.some((e) => e.kind === 'attachment_add');
+  const loggedCommentRefIds = new Set(
+    activityLog.filter((e) => e.kind === 'comment_add' && e.refId).map((e) => e.refId as string)
+  );
+  const loggedAttachmentRefIds = new Set(
+    activityLog.filter((e) => e.kind === 'attachment_add' && e.refId).map((e) => e.refId as string)
+  );
 
   const activityItems = [
     {
       id: 'act-created',
       title: 'Issue created',
       subtitle: `${creatorName} created this issue.`,
-      timestamp: `${formattedEntryDate}, 10:30 AM`,
+      timestamp: formattedEntryDate,
       icon: <Edit3 size={15} />,
       badgeBg: 'var(--soodoh-elevated-7)',
       badgeBorder: 'var(--dt-border-default)',
       badgeColor: 'var(--dt-secondary)',
     },
-    ...(!hasLoggedAnyCommentAdd
-      ? (issue.comments || []).map((c) => ({
-          id: `act-comment-${c.comment_id}`,
-          title: 'Comment added',
-          subtitle: `${c.author_name || c.author_user_id || creatorName} added a comment.`,
-          timestamp: formatCommentTimestamp(c.date, issue.entry_date),
-          icon: <MessageSquare size={14} />,
-          badgeBg: 'var(--soodoh-elevated-7)',
-          badgeBorder: 'var(--dt-border-default)',
-          badgeColor: 'var(--dt-secondary)',
-        }))
-      : []),
-    ...(!hasLoggedAnyAttachmentAdd
-      ? attachments.map((att) => ({
-          id: `act-attachment-${att.id}`,
-          title: 'Attachment added',
-          subtitle: `${creatorName} attached ${att.name} (${att.sizeLabel}).`,
-          timestamp: att.dateLabel || formattedEntryDate,
-          icon: <Paperclip size={14} />,
-          badgeBg: 'var(--soodoh-elevated-7)',
-          badgeBorder: 'var(--dt-border-default)',
-          badgeColor: 'var(--dt-secondary)',
-        }))
-      : []),
+    ...(issue.comments || [])
+      .filter((c) => !loggedCommentRefIds.has(`comment-${c.comment_id}`))
+      .map((c) => ({
+        id: `act-comment-${c.comment_id}`,
+        title: 'Comment added',
+        subtitle: `${c.author_name || c.author_user_id || creatorName} added a comment.`,
+        timestamp: formatCommentTimestamp(c.date, issue.entry_date),
+        icon: <MessageSquare size={14} />,
+        badgeBg: 'var(--soodoh-elevated-7)',
+        badgeBorder: 'var(--dt-border-default)',
+        badgeColor: 'var(--dt-secondary)',
+      })),
+    ...attachments
+      .filter((att) => !loggedAttachmentRefIds.has(`attachment-${att.id}`))
+      .map((att) => ({
+        id: `act-attachment-${att.id}`,
+        title: 'Attachment added',
+        subtitle: `${creatorName} attached ${att.name} (${att.sizeLabel}).`,
+        timestamp: att.dateLabel || formattedEntryDate,
+        icon: <Paperclip size={14} />,
+        badgeBg: 'var(--soodoh-elevated-7)',
+        badgeBorder: 'var(--dt-border-default)',
+        badgeColor: 'var(--dt-secondary)',
+      })),
     ...activityLog.map((entry) => ({
       id: entry.id,
       title: entry.title,
@@ -1011,22 +1021,41 @@ export const IssueDetailPage: React.FC = () => {
           <span>{backLabel}</span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => setEditModalOpen(true)}
-          className="dt-btn dt-btn-outline dt-btn-sm"
-          style={{
-            height: 36,
-            padding: '0 14px',
-            borderRadius: 8,
-            fontSize: 13,
-            fontWeight: 500,
-            gap: 7,
-          }}
-        >
-          <Edit3 size={14} />
-          <span>Edit Issue</span>
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <button
+            type="button"
+            onClick={() => setEditModalOpen(true)}
+            className="dt-btn dt-btn-outline dt-btn-sm"
+            style={{
+              height: 36,
+              padding: '0 14px',
+              borderRadius: 8,
+              fontSize: 13,
+              fontWeight: 500,
+              gap: 7,
+            }}
+          >
+            <Edit3 size={14} />
+            <span>Edit Issue</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setDeleteIssueOpen(true)}
+            className="dt-btn dt-btn-danger dt-btn-sm"
+            style={{
+              height: 36,
+              padding: '0 14px',
+              borderRadius: 8,
+              fontSize: 13,
+              fontWeight: 500,
+              gap: 7,
+            }}
+          >
+            <Trash2 size={14} />
+            <span>Delete Issue</span>
+          </button>
+        </div>
       </div>
 
       {/* Main 2-Column Content Grid with clean alignment */}

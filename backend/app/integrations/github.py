@@ -63,9 +63,14 @@ def _save_disk_cache() -> None:
                 if now - ts <= ttl and d is not None:
                     data_to_write[k] = [ts, ttl, d]
         _DISK_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        import os
         temp_file = _DISK_CACHE_FILE.with_suffix(".tmp")
         with open(temp_file, "w", encoding="utf-8") as f:
             json.dump(data_to_write, f)
+        try:
+            os.chmod(temp_file, 0o600)
+        except OSError:
+            pass
         temp_file.replace(_DISK_CACHE_FILE)
     except Exception:
         pass

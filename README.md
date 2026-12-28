@@ -6,53 +6,41 @@ DevTrace is a local first project management and issue tracking application for 
 
 ## Features & Screenshots
 
-### 1. Dashboard Overview
-Summarizes total projects, total issues, in-progress count, and completed count in one view—paired with Recent Projects, Upcoming Deadlines, inline-editable Recent Issues, and an interactive Issue Status donut chart. Supports both light (Pastel-Glass) and dark (Obsidian-Glass) frosted themes with zero flash.
+### Core Workspace & Authentication
 
-![DevTrace Dashboard](doc/screenshots/dashboard.png)
+| Dashboard Overview | Authentication |
+| :---: | :---: |
+| <img src="doc/screenshots/dashboard.png" alt="DevTrace Dashboard" width="100%" /> | <img src="doc/screenshots/login.png" alt="DevTrace Login Screen" width="100%" /> |
+| KPI cards, Recent Projects, Upcoming Deadlines, inline Recent Issues & Issue Status donut chart (light Pastel-Glass & dark Obsidian-Glass themes). | Split glassmorphism sign-in & registration backed by bcrypt password hashing, JWT tokens, and `HttpOnly` session cookies. |
 
-### 2. Projects & Live Codebase Overview
-Create and manage local-first or GitHub-linked projects with computed statuses (`Open`, `In Progress`, `Resolved`), versions, created/due dates, and an automatic **Codebase Overview** scanner that inspects local frontend dependencies, backend dependencies, README outline/content, and LICENSE metadata.
+### Projects & Live Codebase Overview
 
-![DevTrace Projects Directory](doc/screenshots/projects.png)
+| Projects Directory | Project Detail — Frontend Overview |
+| :---: | :---: |
+| <img src="doc/screenshots/projects.png" alt="DevTrace Projects Directory" width="100%" /> | <img src="doc/screenshots/project-detail.png" alt="DevTrace Project Detail — Frontend Codebase Overview" width="100%" /> |
+| Create and manage local-first or GitHub-linked projects with computed statuses, versions, and target dates. | Automatic **Codebase Overview** scanner detecting local frontend frameworks, build tools, and dependencies. |
 
-![DevTrace Project Detail — Frontend Codebase Overview](doc/screenshots/project-detail.png)
+| Project Detail — Backend Overview | Project Detail — README Overview |
+| :---: | :---: |
+| <img src="doc/screenshots/project-codebase-backend.png" alt="DevTrace Project Detail — Backend Codebase Overview" width="100%" /> | <img src="doc/screenshots/project-codebase-readme.png" alt="DevTrace Project Detail — README Overview" width="100%" /> |
+| Inspect backend runtime, package manager, framework, and dependency inventory from local project files. | Live parsed README outline, headings, and rendered markdown preview directly inside the project page. |
 
-![DevTrace Project Detail — Backend Codebase Overview](doc/screenshots/project-codebase-backend.png)
+| Project Scoped Issues | All Issues & Inline Editing |
+| :---: | :---: |
+| <img src="doc/screenshots/project-issues.png" alt="DevTrace Project Detail — Scoped Issues Tab" width="100%" /> | <img src="doc/screenshots/issues.png" alt="DevTrace Issues List" width="100%" /> |
+| View and manage issues scoped to a single project with quick-create actions and status filtering. | Full CRUD with types (`Bug`, `Feature`, `Task`, custom), priorities, canonical statuses (`Draft`, `In-progress`, `In-review`, `Completed`), and inline pickers. |
 
-![DevTrace Project Detail — README Overview](doc/screenshots/project-codebase-readme.png)
+### Issue Detail, Notifications & Account
 
-![DevTrace Project Detail — Scoped Issues Tab](doc/screenshots/project-issues.png)
+| Issue Detail Workspace | Notifications Center |
+| :---: | :---: |
+| <img src="doc/screenshots/issue-detail.png" alt="DevTrace Issue Detail Workspace" width="100%" /> | <img src="doc/screenshots/notifications.png" alt="DevTrace Notifications Center" width="100%" /> |
+| Descriptions, file/diagram attachments with preview, inline metadata controls, delete safeguard, and split **Activity** / **Comments** cards. | In-app feed grouped by `Today` and `Yesterday` with `All`, `Unread`, `Issues`, and `Projects` tabs and one-click **Mark all as read**. |
 
-### 3. Issue Tracking & Inline Editing
-Full CRUD support for issues with types (`Bug`, `Feature`, `Task`, or custom), priorities (`Low`, `Medium`, `High`), canonical statuses (`Draft`, `In-progress`, `In-review`, `Completed`), search, multi-facet filtering, due dates, and inline table pickers.
-
-![DevTrace Issues List](doc/screenshots/issues.png)
-
-### 4. Issue Detail Workspace
-Detailed multi-paragraph descriptions, file & diagram attachments with preview modal, inline metadata controls (`Type`, `Priority`, `Status`, `Notification`), and a fixed-height split **Activity** and **Comments** card with independent vertical scrollbars and newest-first ordering.
-
-![DevTrace Issue Detail Workspace](doc/screenshots/issue-detail.png)
-
-### 5. Notifications Center
-In-app notification feed organized by `Today` and `Yesterday` with `All`, `Unread`, `Issues`, and `Projects` tabs, unread badges, and one-click **Mark all as read**.
-
-![DevTrace Notifications Center](doc/screenshots/notifications.png)
-
-### 6. Profile & GitHub Integration
-Manage your display name, local avatar, and encrypted GitHub Personal Access Token (masked in API responses and UI) with connection status and one-click verification.
-
-![DevTrace Profile and GitHub Integration](doc/screenshots/profile.png)
-
-### 7. Application Settings
-Account info with copy controls, password changes, issue/project notification toggles, and an irreversible Danger Zone with confirmation safeguards.
-
-![DevTrace Settings](doc/screenshots/settings.png)
-
-### 8. Authentication
-Split glassmorphism sign-in and registration experience backed by bcrypt password hashing, JWT tokens, and `HttpOnly` session cookies.
-
-![DevTrace Login Screen](doc/screenshots/login.png)
+| Profile & GitHub Integration | Application Settings |
+| :---: | :---: |
+| <img src="doc/screenshots/profile.png" alt="DevTrace Profile and GitHub Integration" width="100%" /> | <img src="doc/screenshots/settings.png" alt="DevTrace Settings" width="100%" /> |
+| Manage display name, local avatar, and Fernet-encrypted GitHub Personal Access Token (masked in API responses; decrypted only on demand). | Account info with copy controls, password changes, notification preference toggles, and Danger Zone deletion safeguards. |
 
 ### Additional Highlights
 1. **Local-First Storage**: Projects, issues, comments, and user accounts live directly in `backend/data/*.json` with atomic writes—no external database server required.

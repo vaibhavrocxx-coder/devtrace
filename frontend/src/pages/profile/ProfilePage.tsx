@@ -36,7 +36,7 @@ export const ProfilePage: React.FC = () => {
 
   const [name, setName] = useState(user?.name || user?.user_id || '');
   const [gituserName, setGituserName] = useState(
-    user?.github?.gituser_name || user?.user_id || ''
+    user?.github?.gituser_name || ''
   );
   const [gitToken, setGitToken] = useState<string | null>(null);
   const [savedToken, setSavedToken] = useState('');
@@ -48,7 +48,14 @@ export const ProfilePage: React.FC = () => {
   const [connectingGit, setConnectingGit] = useState(false);
   const [disconnectingGit, setDisconnectingGit] = useState(false);
   const [gitMenuOpen, setGitMenuOpen] = useState(false);
-  const [lastVerifiedAt, setLastVerifiedAt] = useState('29 Sep 2026, 7:20 PM');
+  const [lastVerifiedAt, setLastVerifiedAt] = useState<string>(() => {
+    if (!user?.user_id || typeof window === 'undefined') return '';
+    try {
+      return localStorage.getItem(`devtrace_github_verified_${user.user_id}`) || '';
+    } catch {
+      return '';
+    }
+  });
   const [avatarUrl, setAvatarUrl] = useState<string | null>(() =>
     user?.user_id && typeof window !== 'undefined'
       ? localStorage.getItem(`devtrace_avatar_${user.user_id}`)
@@ -58,34 +65,51 @@ export const ProfilePage: React.FC = () => {
   const nameInputRef = useRef<HTMLInputElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
+  const recordVerifiedTimestamp = (userId?: string) => {
+    const nowStr = new Date().toLocaleString('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    });
+    setLastVerifiedAt(nowStr);
+    if (userId) {
+      try {
+        localStorage.setItem(`devtrace_github_verified_${userId}`, nowStr);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+  };
+
   useEffect(() => {
     if (user) {
       setName(user.name || user.user_id || '');
-      setGituserName(user.github?.gituser_name || user.user_id || '');
+      setGituserName(user.github?.gituser_name || '');
       const savedAvatar = localStorage.getItem(`devtrace_avatar_${user.user_id}`);
       setAvatarUrl(savedAvatar);
+      try {
+        setLastVerifiedAt(
+          localStorage.getItem(`devtrace_github_verified_${user.user_id}`) || ''
+        );
+      } catch {
+        setLastVerifiedAt('');
+      }
+    } else {
+      setSavedToken('');
+      setGitToken(null);
+      setShowToken(false);
+      setLastVerifiedAt('');
     }
   }, [user]);
 
   useEffect(() => {
-    let active = true;
-    if (user?.github?.has_git_token) {
-      authApi
-        .getGithubToken()
-        .then((res) => {
-          if (active && res.git_token) {
-            setSavedToken(res.git_token);
-          }
-        })
-        .catch(() => {
-          // Background fetch error ignored
-        });
-    } else {
+    if (!user?.github?.has_git_token) {
       setSavedToken('');
+      setShowToken(false);
     }
-    return () => {
-      active = false;
-    };
   }, [user?.github?.has_git_token]);
 
   useEffect(() => {
@@ -144,9 +168,10 @@ export const ProfilePage: React.FC = () => {
   const handleCancelEdit = () => {
     if (user) {
       setName(user.name || user.user_id || '');
-      setGituserName(user.github?.gituser_name || user.user_id || '');
+      setGituserName(user.github?.gituser_name || '');
       setGitToken(null);
     }
+    setSavedToken('');
     setIsEditing(false);
     setShowToken(false);
   };
@@ -158,28 +183,34 @@ export const ProfilePage: React.FC = () => {
       return;
     }
 
+    const tokenBeingUpdated = gitToken !== null;
+    const trimmedToken = gitToken !== null ? gitToken.trim() : '';
+
     setSaving(true);
     try {
       await updateUserProfile({
         name: name.trim(),
         gituser_name: gituserName.trim(),
-        git_token: gitToken !== null ? (gitToken.trim() ? gitToken.trim() : '') : undefined,
+        git_token: tokenBeingUpdated ? trimmedToken : undefined,
       });
-      if (gitToken !== null) {
-        setSavedToken(gitToken.trim());
-      }
+      setSavedToken('');
       setGitToken(null);
       setIsEditing(false);
       setShowToken(false);
-      const nowStr = new Date().toLocaleString('en-GB', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
-      });
-      setLastVerifiedAt(nowStr);
+      if (tokenBeingUpdated) {
+        if (trimmedToken) {
+          recordVerifiedTimestamp(user?.user_id);
+        } else {
+          setLastVerifiedAt('');
+          if (user?.user_id) {
+            try {
+              localStorage.removeItem(`devtrace_github_verified_${user.user_id}`);
+            } catch {
+              // ignore
+            }
+          }
+        }
+      }
       showToast('Profile updated successfully.', 'success');
     } catch {
       showToast('Failed to update profile.', 'error');
@@ -200,16 +231,8 @@ export const ProfilePage: React.FC = () => {
     setTestingGit(true);
     try {
       const res = await authApi.verifyGithub();
-      const nowStr = new Date().toLocaleString('en-GB', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
-      });
-      setLastVerifiedAt(nowStr);
       if (res.connected) {
+        recordVerifiedTimestamp(user?.user_id);
         showToast(res.message, 'success');
       } else {
         showToast(res.message, 'info');
@@ -235,19 +258,11 @@ export const ProfilePage: React.FC = () => {
       });
       await refreshUser();
       setGituserName(res.user.github?.gituser_name || res.github?.gituser_name || '');
-      setSavedToken(tokenClean);
+      setSavedToken('');
       setGitToken(null);
       setIsEditing(false);
       setShowToken(false);
-      const nowStr = new Date().toLocaleString('en-GB', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
-      });
-      setLastVerifiedAt(nowStr);
+      recordVerifiedTimestamp(res.user.user_id || user?.user_id);
       showToast(res.message || 'GitHub connected successfully.', 'success');
     } catch (err: any) {
       showToast(err?.message || 'Failed to connect GitHub with provided token.', 'error');
@@ -267,6 +282,14 @@ export const ProfilePage: React.FC = () => {
       setGitToken(null);
       setShowToken(false);
       setIsEditing(false);
+      setLastVerifiedAt('');
+      if (user?.user_id) {
+        try {
+          localStorage.removeItem(`devtrace_github_verified_${user.user_id}`);
+        } catch {
+          // ignore
+        }
+      }
       showToast('GitHub credentials disconnected.', 'info');
     } catch {
       showToast('Failed to disconnect GitHub.', 'error');
@@ -281,44 +304,61 @@ export const ProfilePage: React.FC = () => {
     showToast(`${label} copied to clipboard.`, 'info');
   };
 
+  const fetchDecryptedGithubToken = async (): Promise<string> => {
+    const res = await authApi.getGithubToken();
+    if (res.decrypt_error) {
+      showToast(
+        'Saved GitHub token could not be decrypted. Please re-enter and save a new token.',
+        'error'
+      );
+      return '';
+    }
+    return res.git_token || '';
+  };
+
   const handleToggleShowToken = async () => {
     if (!showToken) {
       if (gitToken === null && !savedToken && user?.github?.has_git_token) {
         setFetchingToken(true);
         try {
-          const res = await authApi.getGithubToken();
-          if (res.git_token) {
-            setSavedToken(res.git_token);
+          const decrypted = await fetchDecryptedGithubToken();
+          if (decrypted) {
+            setSavedToken(decrypted);
+            setShowToken(true);
           }
         } catch {
-          // ignore
+          showToast('Failed to retrieve GitHub token.', 'error');
         } finally {
           setFetchingToken(false);
         }
+        return;
       }
       setShowToken(true);
     } else {
       setShowToken(false);
+      if (gitToken === null) {
+        setSavedToken('');
+      }
     }
   };
 
   const handleCopyToken = async () => {
     let tokenToCopy = gitToken !== null ? gitToken : savedToken;
     if (!tokenToCopy && user?.github?.has_git_token) {
+      setFetchingToken(true);
       try {
-        const res = await authApi.getGithubToken();
-        if (res.git_token) {
-          tokenToCopy = res.git_token;
-          setSavedToken(res.git_token);
-        }
+        tokenToCopy = await fetchDecryptedGithubToken();
       } catch {
-        // ignore
+        showToast('Failed to retrieve GitHub token.', 'error');
+        return;
+      } finally {
+        setFetchingToken(false);
       }
     }
     if (tokenToCopy && tokenToCopy.trim()) {
       navigator.clipboard.writeText(tokenToCopy.trim());
       showToast('GitHub Token copied to clipboard.', 'info');
-    } else {
+    } else if (!user?.github?.has_git_token) {
       showToast('No GitHub Token to copy.', 'error');
     }
   };
@@ -891,7 +931,9 @@ export const ProfilePage: React.FC = () => {
                   </div>
                   <div style={{ fontSize: 11.5, color: 'var(--dt-secondary)', marginTop: 1 }}>
                     {isConnected
-                      ? `Last verified on ${lastVerifiedAt}`
+                      ? lastVerifiedAt
+                        ? `Last verified on ${lastVerifiedAt}`
+                        : 'Token encrypted and saved — click Test Connection to verify.'
                       : 'Enter your GitHub Username and Token above, then save.'}
                   </div>
                 </div>

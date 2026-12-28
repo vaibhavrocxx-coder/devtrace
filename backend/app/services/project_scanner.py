@@ -692,6 +692,10 @@ def _save_overview_disk_cache() -> None:
         temp_file = _OVERVIEW_DISK_CACHE_FILE.with_suffix(".tmp")
         with open(temp_file, "w", encoding="utf-8") as f:
             json.dump(data_to_write, f)
+        try:
+            os.chmod(temp_file, 0o600)
+        except OSError:
+            pass
         temp_file.replace(_OVERVIEW_DISK_CACHE_FILE)
     except Exception:
         pass
@@ -706,10 +710,9 @@ def get_cached_project_overview(project_id: str) -> ProjectOverviewOut | None:
         if not entry:
             return None
         timestamp, data = entry
-        # Give cached data from disk a grace window to provide instant zero-delay responses
         if time.time() - timestamp > _OVERVIEW_CACHE_TTL:
-            # Stale, but still valid as fallback if needed; we can return data if available
-            return data
+            _OVERVIEW_CACHE.pop(project_id, None)
+            return None
         return data
 
 

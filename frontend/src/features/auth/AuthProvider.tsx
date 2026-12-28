@@ -10,6 +10,7 @@ import {
   getStoredUser,
   setStoredUser,
 } from './AuthContext';
+import { clearAllUserCaches } from '../../utils/cacheRegistry';
 
 export interface AuthProviderProps {
   children: React.ReactNode;
@@ -25,6 +26,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setUser(me);
       setStoredUser(me);
     } catch {
+      clearAllUserCaches();
       setStoredToken(null);
       setStoredUser(null);
       setUser(null);
@@ -47,6 +49,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       password,
       remember_me: rememberMe,
     });
+    clearAllUserCaches();
     setStoredToken(res.token);
     setUser(res.user);
     setStoredUser(res.user);
@@ -63,6 +66,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       email_id: emailId,
       password,
     });
+    clearAllUserCaches();
     setStoredToken(res.token);
     setUser(res.user);
     setStoredUser(res.user);
@@ -86,6 +90,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     } catch {
       // Ignore logout network error and clear client state regardless
     } finally {
+      clearAllUserCaches();
       setStoredToken(null);
       setStoredUser(null);
       setUser(null);

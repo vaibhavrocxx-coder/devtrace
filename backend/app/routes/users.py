@@ -24,6 +24,7 @@ from app.schemas.user import (
     UserSettingsUpdateRequest,
 )
 from app.services.auth_service import serialize_user_info
+from app.services.project_scanner import clear_project_overview_cache
 from app.utilities.errors import AppError
 
 router = APIRouter(prefix="/api/users", tags=["Users"])
@@ -36,20 +37,31 @@ def update_profile(
     current_user: UserInfo = Depends(get_current_user),
 ) -> UserInfoOut:
     current_user.name = payload.name.strip()
+    github_changed = False
 
     if payload.gituser_name is not None:
-        current_user.gituser_name = payload.gituser_name.strip()
+        next_gh_user = payload.gituser_name.strip()
+        if next_gh_user != (current_user.gituser_name or ""):
+            github_changed = True
+        current_user.gituser_name = next_gh_user
 
     if payload.git_token is not None:
         raw_token = payload.git_token.strip()
         if raw_token == "":
+            if current_user.git_token:
+                github_changed = True
             current_user.git_token = ""
         elif not all(ch == "•" for ch in raw_token):
             current_user.git_token = encrypt_sensitive_value(raw_token)
+            github_changed = True
 
     db.add(current_user)
     db.commit()
     db.refresh(current_user)
+
+    if github_changed:
+        clear_github_cache()
+        clear_project_overview_cache()
 
     return serialize_user_info(current_user)
 
@@ -63,15 +75,22 @@ def verify_github(
 
 @router.get("/github/token")
 def get_github_token(
+    response: Response,
     current_user: UserInfo = Depends(get_current_user),
 ) -> dict:
     """
     Returns the decrypted GitHub personal access token for the authenticated user.
+    Strictly disables browser and proxy caching.
     """
+    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, private"
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
     decrypted = decrypt_sensitive_value(current_user.git_token)
+    has_stored_token = bool((current_user.git_token or "").strip())
     return {
         "git_token": decrypted,
         "has_token": bool(decrypted),
+        "decrypt_error": bool(has_stored_token and not decrypted),
     }
 
 
@@ -88,10 +107,10 @@ def connect_github(
     Gracefully handles offline or network-isolated environments without 500 errors.
     """
     raw_token = payload.git_token.strip()
-    if not raw_token:
+    if not raw_token or "•" in raw_token:
         raise AppError(
             status_code=status.HTTP_400_BAD_REQUEST,
-            message="GitHub token is required.",
+            message="Please enter a valid GitHub Personal Access Token.",
             field_errors={"git_token": "Please provide a GitHub Personal Access Token."},
         )
 
@@ -224,9 +243,13 @@ def delete_account(
 ) -> dict[str, str]:
     db.delete(current_user)
     db.commit()
+    clear_github_cache()
+    clear_project_overview_cache()
     response.delete_cookie(
         key=settings.SESSION_COOKIE_NAME,
         path="/",
+        httponly=True,
         samesite="lax",
+        secure=settings.SESSION_COOKIE_SECURE,
     )
     return {"message": "Account permanently deleted."}

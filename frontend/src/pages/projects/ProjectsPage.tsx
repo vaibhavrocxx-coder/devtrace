@@ -30,11 +30,18 @@ import {
 } from '../../services/api';
 import { CreateProjectModal } from './CreateProjectModal';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import { registerCacheClearer } from '../../utils/cacheRegistry';
 
 const projectsCache = {
   data: null as ProjectSummary[] | null,
   timestamp: 0,
 };
+
+export function clearProjectsCache(): void {
+  projectsCache.data = null;
+  projectsCache.timestamp = 0;
+}
+registerCacheClearer(clearProjectsCache);
 
 export const ProjectsPage: React.FC = () => {
   const navigate = useNavigate();

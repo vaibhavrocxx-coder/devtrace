@@ -23,12 +23,20 @@ import {
 } from '../../services/api';
 import { CreateIssueModal } from './CreateIssueModal';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import { registerCacheClearer } from '../../utils/cacheRegistry';
 
 const issuesCache = {
   issues: null as IssueItem[] | null,
   projects: null as ProjectSummary[] | null,
   timestamp: 0,
 };
+
+export function clearIssuesCache(): void {
+  issuesCache.issues = null;
+  issuesCache.projects = null;
+  issuesCache.timestamp = 0;
+}
+registerCacheClearer(clearIssuesCache);
 
 export const IssuesPage: React.FC = () => {
   const navigate = useNavigate();

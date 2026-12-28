@@ -182,6 +182,38 @@ class IssuePatchRequest(BaseModel):
     due_date: str | None = None
     notification: bool | None = None
 
+    @field_validator("type")
+    @classmethod
+    def validate_type(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Issue type cannot be empty.")
+        return cleaned
+
+    @field_validator("title")
+    @classmethod
+    def validate_title(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Issue title cannot be empty.")
+        if len(cleaned) > 255:
+            raise ValueError("Issue title must not exceed 255 characters.")
+        return cleaned
+
+    @field_validator("description")
+    @classmethod
+    def validate_description(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Issue description cannot be empty.")
+        return cleaned
+
     @field_validator("priority")
     @classmethod
     def validate_priority(cls, v: str | None) -> str | None:
@@ -200,6 +232,20 @@ class IssuePatchRequest(BaseModel):
         cleaned = v.strip()
         if cleaned not in ALLOWED_STATUSES:
             raise ValueError("Status must be Draft, In-progress, In-review, or Completed.")
+        return cleaned
+
+    @field_validator("entry_date", "due_date")
+    @classmethod
+    def validate_dates(cls, v: str | None) -> str | None:
+        if v is None:
+            return None
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Date cannot be empty.")
+        try:
+            datetime.strptime(cleaned, "%Y-%m-%d")
+        except ValueError:
+            raise ValueError("Date must be in YYYY-MM-DD format.")
         return cleaned
 
 

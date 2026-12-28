@@ -227,6 +227,21 @@ def patch_issue(
         )
     require_project_access(db, issue.project_id, current_user, owner_only=False)
 
+    next_entry = payload.entry_date if payload.entry_date is not None else issue.entry_date
+    next_due = payload.due_date if payload.due_date is not None else issue.due_date
+    if next_entry and next_due:
+        try:
+            entry_dt = datetime.strptime(next_entry, "%Y-%m-%d")
+            due_dt = datetime.strptime(next_due, "%Y-%m-%d")
+            if due_dt < entry_dt:
+                raise AppError(
+                    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                    message="Due date cannot be earlier than entry date.",
+                    field_errors={"due_date": "Due date cannot be earlier than entry date."},
+                )
+        except ValueError:
+            pass
+
     if payload.type is not None:
         issue.type = payload.type
     if payload.title is not None:

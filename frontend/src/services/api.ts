@@ -417,8 +417,8 @@ export const authApi = {
     });
   },
 
-  getGithubToken(): Promise<{ git_token: string; has_token: boolean }> {
-    return apiRequest<{ git_token: string; has_token: boolean }>('/users/github/token');
+  getGithubToken(): Promise<{ git_token: string; has_token: boolean; decrypt_error?: boolean }> {
+    return apiRequest<{ git_token: string; has_token: boolean; decrypt_error?: boolean }>('/users/github/token');
   },
 
   connectGithub(payload: {

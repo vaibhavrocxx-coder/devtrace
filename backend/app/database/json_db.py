@@ -601,7 +601,15 @@ class JSONDatabase:
         data = [item.to_dict() for item in items]
         with open(tmp_path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
+        try:
+            os.chmod(tmp_path, 0o600)
+        except OSError:
+            pass
         os.replace(tmp_path, file_path)
+        try:
+            os.chmod(file_path, 0o600)
+        except OSError:
+            pass
 
     def commit(self) -> None:
         with self._lock:

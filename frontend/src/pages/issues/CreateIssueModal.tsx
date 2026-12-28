@@ -122,7 +122,7 @@ export const CreateIssueModal: React.FC<CreateIssueModalProps> = ({
       setTitle('');
       setDescription('');
       setPriority('Medium');
-      setStatus('Open');
+      setStatus('Draft');
       setEntryDate(todayIso());
       setDueDate(todayIso());
       setNotification(true);

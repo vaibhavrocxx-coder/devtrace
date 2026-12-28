@@ -286,8 +286,8 @@ def detect_local_directory(
     """
     from pathlib import Path
     raw_path = str(payload.get("path") or "").strip()
-    if not raw_path:
-        return {"valid": False, "message": "Path is empty."}
+    if not raw_path or "\x00" in raw_path:
+        return {"valid": False, "message": "Invalid or empty path."}
 
     p = Path(raw_path).expanduser().resolve()
     if not p.exists() or not p.is_dir():
@@ -332,7 +332,7 @@ def update_project(
     db: Session = Depends(get_db),
     current_user: UserInfo = Depends(get_current_user),
 ) -> ProjectDetailOut:
-    project = require_project_access(db, project_id, current_user, owner_only=False)
+    project = require_project_access(db, project_id, current_user, owner_only=True)
     project.project_name = payload.project_name
     project.project_description = payload.project_description
     project.version = (payload.version or "").strip()

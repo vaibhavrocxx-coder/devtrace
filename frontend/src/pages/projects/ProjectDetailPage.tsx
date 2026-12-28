@@ -66,6 +66,7 @@ import {
 } from '../../services/api';
 import { CreateIssueModal } from '../issues/CreateIssueModal';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import { registerCacheClearer } from '../../utils/cacheRegistry';
 import { ProjectOverviewSection } from './ProjectOverviewSection';
 
 const MONTHS_SHORT = [
@@ -354,6 +355,22 @@ const saveStoredProjectOverview = (id: string, ovw: ProjectOverview) => {
     localStorage.setItem(`devtrace_overview_${id}`, JSON.stringify(ovw));
   } catch {}
 };
+
+export function clearProjectDetailCache(): void {
+  projectMemoryCache.clear();
+  projectOverviewMemoryCache.clear();
+  try {
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && (k.startsWith('devtrace_proj_') || k.startsWith('devtrace_overview_'))) {
+        keysToRemove.push(k);
+      }
+    }
+    keysToRemove.forEach((k) => localStorage.removeItem(k));
+  } catch {}
+}
+registerCacheClearer(clearProjectDetailCache);
 
 export const ProjectDetailPage: React.FC = () => {
   const { projectId } = useParams<{ projectId: string }>();
@@ -860,6 +877,7 @@ export const ProjectDetailPage: React.FC = () => {
                 setEditDesc(project.project_description);
                 setEditVersion(project.version || '');
                 setEditRepo(project.github_repo_name || '');
+                setEditLocalPath(project.local_path || '');
                 setEditDueDate(project.due_date || '');
                 setEditCreatedAt(project.created_at || '');
                 setEditProjectOpen(true);
@@ -1708,12 +1726,12 @@ export const ProjectDetailPage: React.FC = () => {
 
                   <DTInput
                     label="Local Folder Path"
-                    placeholder="/home/dexy/Documents/VProjects/my-project"
+                    placeholder="/path/to/your/project"
                     disabled={savingSettings}
                     value={editLocalPath}
                     onChange={(e) => setEditLocalPath(e.target.value)}
                     leadingIcon={<Folder size={14} />}
-                    helperText="Used by the always-on read-only Files tab and local Git diff viewer."
+                    helperText="Used by the Codebase Overview scanner and local Git status."
                   />
                 </form>
               </div>
@@ -2093,7 +2111,7 @@ export const ProjectDetailPage: React.FC = () => {
               value={editLocalPath}
               onChange={(e) => setEditLocalPath(e.target.value)}
               leadingIcon={<Folder size={14} />}
-              placeholder="/home/dexy/Documents/VProjects/my-project"
+              placeholder="/path/to/your/project"
               helperText="Used to scan your codebase overview and local project files."
             />
 

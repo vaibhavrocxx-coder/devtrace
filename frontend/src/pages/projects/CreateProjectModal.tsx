@@ -123,7 +123,7 @@ export const CreateProjectModal: React.FC<CreateProjectModalProps> = ({
       errs.project_description = 'Project description is required.';
     }
     if (!localPath.trim()) {
-      errs.local_path = 'Local folder path is required for the Files tab.';
+      errs.local_path = 'Local folder path is required for codebase overview.';
     }
     if (connectGithub && !githubRepoName.trim()) {
       errs.github_repo_name = 'Enter a GitHub repository or turn off GitHub connection.';
@@ -235,7 +235,7 @@ export const CreateProjectModal: React.FC<CreateProjectModalProps> = ({
           helperText="Supports multi-paragraph text. Press Enter to create new paragraphs."
         />
 
-        {/* Mandatory Local Folder Path (Powers the always-on Files tab) */}
+        {/* Mandatory Local Folder Path (Powers Codebase Overview) */}
         <div
           style={{
             border: '1px solid var(--dt-border-subtle)',
@@ -252,7 +252,7 @@ export const CreateProjectModal: React.FC<CreateProjectModalProps> = ({
               <DTInput
                 label="Local Folder Path"
                 name="local_path"
-                placeholder="/home/dexy/Documents/VProjects/my-project"
+                placeholder="/path/to/your/project"
                 required
                 value={localPath}
                 onChange={(e) => {
@@ -265,7 +265,7 @@ export const CreateProjectModal: React.FC<CreateProjectModalProps> = ({
                 }}
                 error={fieldErrors.local_path}
                 leadingIcon={<Folder size={14} />}
-                helperText="Required — powers the always-on read-only Files tab."
+                helperText="Required — powers the Codebase Overview scanner and Git status."
               />
             </div>
             <div style={{ paddingTop: 22 }}>

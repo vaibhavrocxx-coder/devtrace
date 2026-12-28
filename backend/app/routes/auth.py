@@ -132,7 +132,9 @@ def logout(response: Response) -> dict[str, str]:
     response.delete_cookie(
         key=settings.SESSION_COOKIE_NAME,
         path="/",
+        httponly=True,
         samesite="lax",
+        secure=settings.SESSION_COOKIE_SECURE,
     )
     return {"message": "Logged out successfully."}
 

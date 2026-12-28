@@ -1,8 +1,12 @@
 import base64
 import hashlib
+import logging
 import os
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+logger = logging.getLogger(__name__)
+_DEFAULT_DEV_SECRET = "devtrace-local-dev-secret-key-change-in-production-32b"
 
 
 class Settings(BaseSettings):
@@ -11,7 +15,7 @@ class Settings(BaseSettings):
     APP_ENV: str = "development"
     DATA_DIR: str = ""
 
-    JWT_SECRET_KEY: str = "devtrace-local-dev-secret-key-change-in-production-32b"
+    JWT_SECRET_KEY: str = _DEFAULT_DEV_SECRET
     JWT_ALGORITHM: str = "HS256"
     SESSION_EXPIRE_HOURS: int = 24
     REMEMBER_ME_EXPIRE_DAYS: int = 30
@@ -59,3 +63,9 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+if settings.APP_ENV.lower() == "production" and settings.JWT_SECRET_KEY == _DEFAULT_DEV_SECRET:
+    logger.warning(
+        "SECURITY WARNING: Default JWT_SECRET_KEY is in use with APP_ENV=production. "
+        "Set strong JWT_SECRET_KEY and ENCRYPTION_KEY values in backend/.env."
+    )

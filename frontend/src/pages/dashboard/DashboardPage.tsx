@@ -34,6 +34,7 @@ import {
 } from '../../components/feedback/StateViews';
 import { dashboardApi, type DashboardData } from '../../services/api';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import { registerCacheClearer } from '../../utils/cacheRegistry';
 import { CreateProjectModal } from '../projects/CreateProjectModal';
 
 const AnimatedCount: React.FC<{ value: number }> = ({ value }) => {
@@ -67,6 +68,11 @@ const AnimatedCount: React.FC<{ value: number }> = ({ value }) => {
 };
 
 let dashboardMemoryCache: { data: DashboardData; timestamp: number } | null = null;
+
+export function clearDashboardCache(): void {
+  dashboardMemoryCache = null;
+}
+registerCacheClearer(clearDashboardCache);
 
 export const DashboardPage: React.FC = () => {
   const { user } = useAuth();

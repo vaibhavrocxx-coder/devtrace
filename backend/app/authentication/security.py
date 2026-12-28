@@ -54,18 +54,22 @@ def decode_session_token(token: str) -> str | None:
 
 
 def encrypt_sensitive_value(raw_value: str) -> str:
-    if not raw_value:
+    cleaned = (raw_value or "").strip()
+    if not cleaned:
+        return ""
+    if "•" in cleaned:
         return ""
     fernet = Fernet(settings.fernet_key)
-    return fernet.encrypt(raw_value.encode("utf-8")).decode("utf-8")
+    return fernet.encrypt(cleaned.encode("utf-8")).decode("utf-8")
 
 
 def decrypt_sensitive_value(encrypted_value: str | None) -> str:
-    if not encrypted_value:
+    cleaned = (encrypted_value or "").strip()
+    if not cleaned:
         return ""
     try:
         fernet = Fernet(settings.fernet_key)
-        return fernet.decrypt(encrypted_value.encode("utf-8")).decode("utf-8")
+        return fernet.decrypt(cleaned.encode("utf-8")).decode("utf-8")
     except (InvalidToken, Exception):
         return ""
 
